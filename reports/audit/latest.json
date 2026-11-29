@@ -1,5 +1,5 @@
 {
-  "day": "2026-11-23",
+  "day": "2026-11-30",
   "base": "https://genmatsuda-code.github.io/zenination/",
   "site": {
     "sitemap": 200,
@@ -315,7 +315,7 @@
   ],
   "lighthouse": {
     "index": {
-      "performance": 83,
+      "performance": 92,
       "accessibility": 92,
       "best-practices": 96,
       "seo": 100
@@ -327,7 +327,7 @@
       "seo": 100
     },
     "oni": {
-      "performance": 96,
+      "performance": 85,
       "accessibility": 100,
       "best-practices": 96,
       "seo": 100
@@ -335,6 +335,6 @@
   },
   "total": 10,
   "worse": [
-    "index の performance 91→83"
+    "oni の performance 96→85"
   ]
 }
