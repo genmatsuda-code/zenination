@@ -1,1 +1,114 @@
-{"updated":"2026-11-01","zenination":[],"honkowa":[],"note":"受け取りが始まったら一枚ずつ足す(n・day・tx・nameは本人が出すと決めた時だけ)。本怖の総数は書かない。"}
+{
+ "updated": "2026-11-30",
+ "zenination": [],
+ "honkowa": [
+  {
+   "n": 243,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0xf8576c803c1aa849370b317f64cc39842bc9757017c82bcdc7f6eb8dffb26aec"
+  },
+  {
+   "n": 504,
+   "level": "w",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0xa6c54762cfa88d3d639cbb9853c47783b918c9b14b324e46c1ef92f5883ca152"
+  },
+  {
+   "n": 13,
+   "level": "m",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0x33c1da397c092482f9da7c5e9d49a4aa04e6b86895f4d71f7d905d01f2fe82d7"
+  },
+  {
+   "n": 229,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0x9c906075897b26f4f7a00e6931c0e8dad791f2a095bc7c7037815c9648175578"
+  },
+  {
+   "n": 452,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0x79ce9f53a6e775ebfbdc5aaff5b5da5b111cb8a47bf66460981626248c7fffa8"
+  },
+  {
+   "n": 499,
+   "level": "w",
+   "stars": 1,
+   "day": "2026-11-16",
+   "tx": "0xc5cf9fb88e388610b4a181bfba2b7f919fb57256a62ef55be195fa274a26c8b1"
+  },
+  {
+   "n": 373,
+   "level": "w",
+   "stars": 1,
+   "day": "2026-11-17",
+   "tx": "0xaaf164a2ebe1877731035e4742a12311a915c7989da103990ecbde5e44883320"
+  },
+  {
+   "n": 351,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-17",
+   "tx": "0x58288c5fb83df790fbe86f1828aa38a7673b7a82602bf31375dc1dc18e74e9f0"
+  },
+  {
+   "n": 385,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-17",
+   "tx": "0xc81f7a182efcb7625fad01ad3bd520918d3001948a9cff5bf78a885103c57a1a"
+  },
+  {
+   "n": 356,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-17",
+   "tx": "0x2dea37d156c62787fa14ac6b6d6e36cd0e332636d261d81ec0b7efab30883846"
+  },
+  {
+   "n": 416,
+   "level": "w",
+   "stars": 1,
+   "day": "2026-11-17",
+   "tx": "0xcb4cb9635c409c10e7e4cd75c877ebc14ada62ac5a860efd15d54502c6dd0961"
+  },
+  {
+   "n": 275,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-18",
+   "tx": "0x1020d68ca2bdd20e50e46511ff678f7ce2ae6f5a676897e1b2f76a0f9109b016"
+  },
+  {
+   "n": 429,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-18",
+   "tx": "0x3d0de212217f613cb92ee9fa013f73c539f836bcb3633b84096f804cf7ffe283"
+  },
+  {
+   "n": 313,
+   "level": "g",
+   "stars": 1,
+   "day": "2026-11-29",
+   "tx": "0xd356f743cc4283486a524a0f8547b61bd547d40b2cb29302936e4af265484c57"
+  }
+ ],
+ "note": "受け取った札をOptimismの記録から並べる(n・day・tx。nameは本人が出すと決めた時だけ)。stars=節目の星(その月に帯を持っていた札に一つ)。ブロックチェーンの札の中の星は、次の引換券で上がる。本怖の総数は書かない。",
+ "milestones": [
+  {
+   "wwb": 100000,
+   "day": "2026-11-29",
+   "month": "2026-11",
+   "anchorTx": "0x62e42dd4c4ca9fa42f952eedfbaef41549a207c433de2dfa8ef70a30b90519cc",
+   "root": "0xc363c5e8240200af011a6fb1c9c959d58055d3ac94b0af1fc52dcd926037d8e2"
+  }
+ ]
+}

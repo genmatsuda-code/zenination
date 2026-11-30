@@ -197,7 +197,7 @@
       <div style="--c:#444"><div class="k">BLACK ── 黒帯</div><div class="v" id="tk">—</div></div>
       <div style="--c:var(--bm)"><div class="k">MASTER ── 免許皆伝</div><div class="v" id="tm">—</div></div>
     </div>
-    <div class="cta-row"><a class="cta" href="honkowa-sbt-claim.html">帯を受け取る <span class="p">11.25配り始め(予定)</span></a><span class="pill">札に出るのは会員番号・帯・受け取った月・記録(tx)だけ。会員の人数は出しません。</span></div>
+    <div class="cta-row"><a class="cta" href="honkowa-sbt-claim.html">帯を受け取る <span class="p">配っています</span></a><span class="pill">札に出るのは会員番号・帯・受け取った月・記録(tx)だけ。会員の人数は出しません。</span></div>
   </div>
 </div></header>
 
@@ -289,7 +289,8 @@
       var items=h.length?h.map(function(x){c[x.level]=(c[x.level]||0)+1;return fuda(x,false)}):["w","g","k","m"].map(function(l){return fuda({level:l},true)});
       var g=document.getElementById("rows"); g.innerHTML=items.join("");
       ["w","g","k","m"].forEach(function(l){document.getElementById("t"+l).textContent=c[l]});
-      document.getElementById("hnote").textContent=h.length?"":"帯の配り始めは十一月の予定です(準備中)。いま並んでいるのは見本の札です。受け取った方から、この板に並びます。";
+      var ms=(j.milestones||[]).filter(function(x){return /^0x[0-9a-f]{64}$/i.test(x.anchorTx)});
+      var hn=document.getElementById("hnote"); if(h.length&&ms.length){hn.innerHTML=ms.map(function(x){return "★ 燃えたWWBが"+(x.wwb/10000)+"万を越えました("+esc(x.day)+")。"+esc(x.month).replace("-","年")+"月に帯を持っていた札に、星を一つ付けています。<a href=\"https://optimistic.etherscan.io/tx/"+x.anchorTx+"\" target=\"_blank\" rel=\"noopener\">その記録(tx)</a>"}).join("<br>");} else hn.textContent=h.length?"":"帯の配り始めは十一月の予定です(準備中)。いま並んでいるのは見本の札です。受け取った方から、この板に並びます。";
       if(h.length){document.getElementById("pill").textContent="LIVE";}
       if(g.scrollHeight>600)document.getElementById("hmoreWrap").style.display="flex"; else g.classList.remove("folded");
     });
