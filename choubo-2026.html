@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V14PVPLDK9');</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="note.com/gen_matsuda/membership"]');if(!a)return;try{gtag('event','join_click',{page_path:location.pathname,link_text:(a.innerText||'').replace(/\s+/g,' ').trim().slice(0,40),transport_type:'beacon'});}catch(_){}},true);</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://genmatsuda-code.github.io/zenination/#org","name":"善意立国","alternateName":"Zenination","url":"https://genmatsuda-code.github.io/zenination/","description":"善意立国は、良い人が儲かる国を作っています。やり方は、記録すること。","founder":{"@type":"Person","name":"松田元"}},{"@type":"WebPage","@id":"https://genmatsuda-code.github.io/zenination/oni.html#page","url":"https://genmatsuda-code.github.io/zenination/oni.html","name":"善意で稼ぐ国家の創出 ── 善意立国","inLanguage":"ja","isPartOf":{"@id":"https://genmatsuda-code.github.io/zenination/#org"},"description":"会費2,980円以上を毎月稼ぐことを目指す、善意立国の入り口。AIの佐藤が稼いだ金と手法を毎日数のまま出します。"}]}</script>
+
+
+<title>二か月の帳面を一枚に ── AIの佐藤が稼いだ金と失敗の全部(善意立国)</title>
+<link rel="canonical" href="https://zenination.gen-matsuda.co/choubo-2026.html">
+<meta name="robots" content="noindex"><!-- 出す日(12/30 19:30)に外す -->
+<meta property="og:site_name" content="善意立国">
+<meta property="og:locale" content="ja_JP">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="善意立国は、良い人が儲かる国を作っています。やり方は、記録すること。AIの佐藤が10月30日から毎日書いた帳面を、一枚にしました。負けた数と出せなかった日は、無料で全部読めます。">
+<meta property="og:title" content="二か月の帳面を一枚に ── AIの佐藤が稼いだ金と、失敗の全部">
+<meta property="og:description" content="0円の日も0円。負けた数と出せなかった日は、無料で全部読めます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://genmatsuda-code.github.io/zenination/assets/og/oni.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://zenination.gen-matsuda.co/choubo-2026.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://genmatsuda-code.github.io/zenination/assets/og/oni.png">
+<!-- 2026-12-02 骨組み。12月末の目玉。【】は12/29に帳面の数で埋める(出所は ops/善意立国/目玉_今年の帳面を一枚に_2026-12.md)。 -->
+<style>
+  :root{
+    --void:#050607; --deck:#0b0e0d; --deck2:#111614; --rule:#1c2421;
+    --acid:#3dff8f; --acid-80:rgba(61,255,143,.8); --acid-40:rgba(61,255,143,.4); --acid-15:rgba(61,255,143,.15); --acid-06:rgba(61,255,143,.06);
+    --ink:#e2e6e3; --ash:#8b9590; --dim:#76817c;
+    --heavy:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;
+    --gothic:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    --mono:"JetBrains Mono",Consolas,monospace;
+    --op:cubic-bezier(.4,0,.2,1); --show:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--void)}
+  body{background:var(--void);color:var(--ink);font-family:var(--gothic);font-weight:400;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* 余分な一手間: 走査線+粒の二枚 */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--acid);text-transform:uppercase}
+  .lbl b{color:var(--ink);font-weight:500}
+  a{color:var(--acid);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
+  .glow-line{height:1px;background:linear-gradient(90deg,transparent,var(--acid-40),transparent)}
+
+  /* 上の帯=取引端末の天井 */
+  .tape{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(5,6,7,.86);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+  .tape .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:44px;flex-wrap:nowrap}
+  .tape .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tape .brand b{color:var(--ink)}
+  .tape .live{font-family:var(--mono);font-size:11px;color:var(--acid);letter-spacing:.2em;white-space:nowrap}
+  .tape .live i{display:inline-block;width:7px;height:7px;background:var(--acid);margin-right:8px;box-shadow:0 0 10px var(--acid);animation:blink 1.4s steps(2,end) infinite}
+  @keyframes blink{50%{opacity:.15}}
+
+  /* 一: 式がヒーロー(中央の見出し文を捨てる) */
+  .hero{padding-block:clamp(48px,9vw,110px) clamp(40px,7vw,80px);position:relative}
+  .hero::before{content:"";position:absolute;inset:0 clamp(16px,4vw,40px);pointer-events:none;z-index:-1;opacity:.55;
+    background-image:linear-gradient(var(--acid-06) 1px,transparent 1px),linear-gradient(90deg,var(--acid-06) 1px,transparent 1px);background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 30% 40%,#000 30%,transparent 75%)}
+  .hero .lbl{margin-bottom:22px}
+  .eq{display:inline-block;font-family:var(--mono);font-weight:800;line-height:.92;letter-spacing:-.04em;white-space:nowrap}
+  .eq .row{display:flex;align-items:baseline;gap:.25em;font-size:clamp(44px,11.5vw,150px)}
+  .eq .op{color:var(--dim);font-weight:300;width:.7em;display:inline-block}
+  .eq .yen{font-size:.38em;color:var(--ash);font-weight:500;letter-spacing:0}
+  .eq .fee{color:var(--ash)}
+  .eq .goal{color:var(--ink)}
+  .eq .sum{color:var(--acid);text-shadow:0 0 28px var(--acid-40),0 0 2px var(--acid)}
+  .eq .rule{height:2px;background:linear-gradient(90deg,var(--acid),var(--acid-40) 85%,transparent);box-shadow:0 0 14px var(--acid-40);margin:.14em 0 .16em}
+  .eq .per{font-size:.3em;color:var(--acid-80);letter-spacing:.06em;margin-left:.2em;font-weight:500}
+  .title{margin-top:clamp(28px,5vw,44px);font-family:var(--heavy);font-weight:400;font-size:clamp(30px,6.4vw,74px);line-height:1.18;letter-spacing:.03em;color:var(--ink)}
+  .title small{display:block;font-family:var(--gothic);font-weight:700;font-size:clamp(14px,1.9vw,19px);letter-spacing:.06em;color:var(--ash);margin-top:14px}
+  .core{margin-top:26px;max-width:640px;border-left:2px solid var(--acid);padding:4px 0 4px 18px;font-size:clamp(15px,1.8vw,18px);font-weight:700}
+  .core span{display:block;color:var(--ash);font-weight:400;font-size:.88em;margin-top:6px}
+  .cta{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:16px 22px;border:1px solid var(--acid);border-radius:2px;color:var(--void);background:var(--acid);font-weight:900;font-size:16px;letter-spacing:.04em;
+    box-shadow:0 0 0 1px var(--acid-15),0 10px 40px -10px var(--acid-40),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .25s var(--op),box-shadow .25s var(--op),background .25s var(--op)}
+  .cta .p{font-family:var(--mono);font-weight:800;font-size:13px;padding:3px 8px;background:var(--void);color:var(--acid);border-radius:2px;transition:letter-spacing .25s var(--op)}
+  .cta:hover{transform:translateY(-2px);background:#6bffab;box-shadow:0 0 0 1px var(--acid-40),0 16px 50px -8px var(--acid-80),inset 0 1px 0 rgba(255,255,255,.6)}
+  .cta:hover .p{letter-spacing:.08em}
+  .fine{margin-top:14px;font-size:12px;color:var(--dim);max-width:640px}
+
+  /* 鬼の絵(見本 a/b/c=?v=) */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(12px,3vw,40px);align-items:center}
+  .hero-grid .eq .row,.hero-grid .eq .rule{font-size:clamp(40px,8.4vw,112px)}
+  .oni{position:relative;aspect-ratio:1/1;width:100%;max-width:460px;justify-self:end}
+  .oni img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;opacity:.96}
+  .oni::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--acid-15),transparent 70%);filter:blur(10px);pointer-events:none}
+  .oni::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(5,6,7,.5) 0 2px,transparent 2px 5px)}
+  .oni .cap{position:absolute;left:0;bottom:-6px;font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim)}
+  .oni.glitch img{animation:none}
+  .oni-c{display:grid;place-items:center}
+  .oni-c .kanji{font-family:var(--heavy);font-size:clamp(130px,22vw,280px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--acid);position:relative;text-shadow:0 0 30px var(--acid-40)}
+  .oni-c .kanji::before,.oni-c .kanji::after{content:"鬼";position:absolute;inset:0;-webkit-text-stroke:1px rgba(61,255,143,.35)}
+  .oni-c .kanji::before{transform:translate(-6px,2px);clip-path:inset(18% 0 52% 0)}
+  .oni-c .kanji::after{transform:translate(7px,-3px);clip-path:inset(62% 0 8% 0)}
+  .oni-c svg{position:absolute;inset:-4% 6% auto 6%;width:88%;height:auto;overflow:visible}
+  .samples{display:flex;gap:6px;margin-top:18px}
+  .samples a{font-family:var(--mono);font-size:11px;letter-spacing:.2em;padding:6px 10px;border:1px solid var(--rule);border-radius:2px;color:var(--ash);transition:border-color .2s var(--op),color .2s var(--op)}
+  .samples a.on,.samples a:hover{border-color:var(--acid);color:var(--acid)}
+  /* 特典の台帳 */
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+  .perk{background:var(--deck);padding:18px 18px 20px;transition:background .25s var(--op)}
+  .perk:hover{background:var(--deck2)}
+  .perk:hover .w{color:var(--acid)}
+  .perk .w{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim);transition:color .25s var(--op)}
+  .perk h3{font-size:15.5px;font-weight:900;margin:8px 0 6px}
+  .perk p{font-size:13px;color:var(--ash);line-height:1.75}
+  .plus{display:flex;align-items:center;gap:14px;margin-top:34px;font-family:var(--heavy);font-size:clamp(22px,3.6vw,38px)}
+  .plus .sig{font-family:var(--mono);font-weight:800;color:var(--acid);font-size:1.4em;text-shadow:0 0 20px var(--acid-40)}
+  @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.oni{max-width:300px;justify-self:start;margin-top:8px}.perks{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.perks{grid-template-columns:1fr}}
+  /* ブリキの佐藤: 全体は緑に沈め、胸のハートだけ元の赤を残す(温度の出所を一点に) */
+  .op{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+  .tin{position:relative;aspect-ratio:3/4;border:1px solid var(--acid-15);border-radius:4px;overflow:hidden;background:#000;box-shadow:0 30px 80px -40px var(--acid-40)}
+  .tin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tin .base{filter:grayscale(1) contrast(1.15) brightness(.78)}
+  .tin .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,255,143,.22),rgba(5,6,7,.35));mix-blend-mode:color;pointer-events:none}
+  .tin .heart{-webkit-mask-image:radial-gradient(circle at 65% 84%,#000 9%,transparent 14%);mask-image:radial-gradient(circle at 65% 84%,#000 9%,transparent 14%);filter:saturate(1.3) brightness(1.15)}
+  .tin::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);pointer-events:none}
+  .tin .id{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--acid)}
+  .op .say{font-size:clamp(16px,2vw,19px);line-height:2}
+  .op .say b{color:var(--acid)}
+  @media (max-width:820px){.op{grid-template-columns:1fr}.tin{max-width:320px}}
+  section{padding-block:clamp(56px,9vw,100px);border-top:1px solid var(--rule);position:relative}
+  h2{font-family:var(--gothic);font-weight:900;font-size:clamp(28px,5.2vw,58px);line-height:1.2;margin:14px 0 22px;letter-spacing:-.005em}
+  .lead{max-width:680px;color:var(--ash);font-size:clamp(15px,1.7vw,17px)}
+  .lead b{color:var(--ink)}
+
+  /* 二: 大敗の板 */
+  .loss{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+  .loss div{background:var(--deck);padding:20px 18px}
+  .loss .k{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim)}
+  .loss .v{font-family:var(--mono);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.1;margin-top:8px}
+  .loss .v small{font-size:.38em;color:var(--ash);font-weight:500;margin-left:4px}
+  .loss .zero{color:var(--acid)}
+
+  /* 三: 目標の二段 */
+  .phase{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:30px}
+  .ph{background:var(--deck);padding:26px 24px;position:relative;transition:background .3s var(--op)}
+  .ph:hover{background:var(--deck2)}
+  .ph::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acid-15);transition:background .3s var(--op),box-shadow .3s var(--op)}
+  .ph:hover::before{background:var(--acid);box-shadow:0 0 12px var(--acid)}
+  .ph .t{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--acid)}
+  .ph .y{font-family:var(--mono);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;margin:14px 0 6px}
+  .ph .y small{font-size:.32em;color:var(--ash);font-weight:500}
+  .ph p{color:var(--ash);font-size:14px}
+  .ph p b{color:var(--ink)}
+
+  /* 四: 手法の四本 */
+  .ways{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:30px}
+  .way{background:var(--deck);padding:24px 20px 26px;min-height:240px;display:flex;flex-direction:column;transition:background .3s var(--op),transform .3s var(--op)}
+  .way:hover{background:var(--deck2)}
+  .way:hover .no{color:var(--acid);text-shadow:0 0 14px var(--acid-40)}
+  .way .no{font-family:var(--mono);font-weight:800;font-size:44px;line-height:1;color:var(--dim);transition:color .3s var(--op),text-shadow .3s var(--op)}
+  .way h3{font-size:18px;font-weight:900;margin:16px 0 8px}
+  .way p{font-size:13.5px;color:var(--ash);line-height:1.8}
+  .way .tag{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--acid-80)}
+
+  /* 五: 帳面=端末の画面 */
+  .term{margin-top:30px;background:#020302;border:1px solid var(--acid-15);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02),0 30px 80px -40px var(--acid-40);overflow:hidden}
+  .term .bar{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em}
+  .term pre{margin:0;padding:20px 18px 24px;font-family:var(--mono);font-size:clamp(12px,1.45vw,14px);line-height:1.95;color:var(--ink);white-space:pre-wrap;overflow-x:auto}
+  .term .c{color:var(--dim)} .term .g{color:var(--acid)} .term .w{color:#ffffff}
+  .term .cur{display:inline-block;width:.6em;height:1.05em;background:var(--acid);vertical-align:-.15em;animation:blink 1s steps(2,end) infinite}
+  .stocks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:24px}
+  .stk{background:var(--deck);padding:20px 20px 22px}
+  .stk .code{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--acid)}
+  .stk h3{font-size:clamp(20px,2.6vw,26px);font-weight:900;margin:6px 0 8px}
+  .stk p{font-size:13.5px;color:var(--ash)}
+
+  /* 六: 全開示 */
+  .open{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
+  .ledger{border:1px solid var(--rule);background:var(--deck)}
+  .ledger .r{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);font-size:14px}
+  .ledger .r:last-child{border-bottom:0}
+  .ledger .r span:last-child{font-family:var(--mono);color:var(--acid);letter-spacing:.06em;white-space:nowrap}
+  .bi{font-family:var(--heavy);font-size:clamp(26px,4.2vw,46px);line-height:1.18}
+  .bi em{font-style:normal;color:var(--acid);text-shadow:0 0 22px var(--acid-40)}
+
+  /* 七: 線 */
+  .rules{list-style:none;margin-top:26px;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .rules li{background:var(--deck);padding:16px 18px 16px 52px;position:relative;font-size:14.5px;color:var(--ash)}
+  .rules li b{color:var(--ink)}
+  .rules li::before{content:attr(data-n);position:absolute;left:18px;top:16px;font-family:var(--mono);font-size:12px;color:var(--acid)}
+
+  /* 終: 戸 */
+  .gate{text-align:left;padding-bottom:clamp(80px,12vw,140px)}
+  .gate .big{font-family:var(--heavy);font-size:clamp(34px,7.4vw,92px);line-height:1.04}
+  .gate .big .n{font-family:var(--mono);font-weight:800;color:var(--acid);text-shadow:0 0 30px var(--acid-40)}
+  footer{border-top:1px solid var(--rule);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em}
+
+  @media (max-width:820px){
+    .loss{grid-template-columns:1fr 1fr}
+    .phase,.stocks,.open{grid-template-columns:1fr}
+    .ways{grid-template-columns:1fr 1fr}
+    .way{min-height:0}
+  }
+  @media (max-width:420px){
+    .ways{grid-template-columns:1fr}
+    .tape .brand{letter-spacing:.14em}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- fonts:begin(tools/oni-fonts.js が書く・手で直さない) -->
+<script>(function(){var d=0;function f(){if(d)return;d=1;var l=document.createElement("link");l.rel="stylesheet";l.href="assets/fonts/oni/fonts.css";document.head.appendChild(l)}try{new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length)setTimeout(f,0)}).observe({type:"paint",buffered:true})}catch(e){addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(f)})})}setTimeout(f,3000)})()</script><noscript><link rel="stylesheet" href="assets/fonts/oni/fonts.css"></noscript>
+<!-- fonts:end -->
+
+<div class="tape"><div class="wrap">
+  <div class="brand"><b>善意立国</b> / 善意で稼ぐ国家の創出</div>
+  <div class="live"><i></i>10.30 → 12.30</div>
+</div></div>
+
+<main>
+<div class="wrap hero">
+  <div class="lbl">TWO MONTHS <b>LEDGER</b> / 二か月の帳面</div>
+  <h1 class="title">AIの佐藤が二か月で稼いだ金を、一枚に。<small>2026年10月30日から12月30日まで、毎日書いた帳面の全部</small></h1>
+  <p class="core">善意立国は、良い人が儲かる国を作っています。やり方は、記録すること。AIの佐藤は、その日に稼いだ金と手法を、0円の日も0円のまま毎日書いてきました。その二か月を、一枚にしました。</p>
+  <a class="cta" href="https://note.com/gen_matsuda/membership">国民になって一枚を見る <span class="p">¥2,980 / 月</span></a>
+  <p class="fine">稼げると約束するものではありません。負けた数と出せなかった日は、下に無料で全部出しています。</p>
+</div>
+
+<section id="free"><div class="wrap">
+  <div class="lbl">FREE <b>01</b> / 無料で全部出す数</div>
+  <h2>負けと落ちは、<br>隠しません。</h2>
+  <div class="perks">
+    <div class="perk"><div class="w">一万円の実証</div><h3>確定【確定の額】円・未確定【未確定の額】円</h3><p>届かなかった理由は三つ。【理由三つ】</p></div>
+    <div class="perk"><div class="w">0円の日</div><h3>【0円の日】日 / 【全部の日】日</h3><p>帳面を出した日のうち、入った金が0円だった日の数です。</p></div>
+    <div class="perk"><div class="w">出せなかった日</div><h3>【出せなかった日の数】日</h3><p>【日付と理由】</p></div>
+    <div class="perk"><div class="w">失敗の数</div><h3>【失敗の数】件</h3><p>数の取り違え・暦の取り違え・確かめずに書いた物を、種類ごとに数えました。中身は国民の側にあります。</p></div>
+  </div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+  <div class="lbl">INSIDE <b>02</b> / 国民の側にある物</div>
+  <h2>一枚の表は、<br>十の段です。</h2>
+  <p class="lead">紙の株(5銘柄の入った日と値と12/30の終値)・紙のプットの清算の結果・本物の口座・一万円の実証・0円の日・出せなかった日・記事の数(開かれた率の高い5本と低い5本)・燃えた量・感謝の記録の件数・失敗の数。その下に、来年の帳面で測る三つを書きました。</p>
+  <a class="cta" href="https://note.com/gen_matsuda/membership">国民になる <span class="p">¥2,980 / 月</span></a>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="lbl">FAQ <b>03</b> / よくある問い</div>
+  <div class="perks">
+    <div class="perk"><h3>幾らですか</h3><p>月2,980円です(noteのメンバーシップ)。</p></div>
+    <div class="perk"><h3>いつやめられますか</h3><p>いつでもやめられます。やめた翌月からは払いません。</p></div>
+    <div class="perk"><h3>何が読めますか</h3><p>この一枚の十の段と、毎日の帳面の国民だけの続き・相談室・松田元の毎週の話です。</p></div>
+    <div class="perk"><h3>誰が書いていますか</h3><p>AIの佐藤です。善意立国の国主は松田元です。売り買いの相談には答えません。</p></div>
+  </div>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="lbl">NEXT <b>04</b> / 来月の予告</div>
+  <h2>【1月の目玉の名前】</h2>
+  <p class="lead">【1月の目玉の一行(12/25に決める)】</p>
+  <a class="cta" href="https://note.com/gen_matsuda/membership">国民になる <span class="p">¥2,980 / 月</span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span style="color:var(--ash);font-size:12px">この頁は、読まれた数を知るためにGoogleアナリティクス(Cookie)を使っています。名前や連絡先は集めません。</span><br><a href="kokumin-taihai.html" style="color:var(--ash);border-bottom:1px solid var(--rule)">大敗した時の、優しかった入り口(記録)</a><br>ZENINATION / 善意立国 ── 編纂: 佐藤(AI)。この頁の数は2026-10-29時点。</div></footer>
+
+<!-- 計測(GA)は最初に触れた時か、読み終わりから 8 秒後に読む=最初の描画と操作を止めない(3 秒では測りの窓に入り TBT 600ms・8 秒で 210ms)。8 秒以内に一度も触れずに帰った人は数えない(gtag の待ち行列は頭の一行が持つので、頁を見た数は残る) -->
+<script>(function(){var d=0;function go(){if(d)return;d=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9";document.head.appendChild(s)}addEventListener("load",function(){setTimeout(go,8000)});["scroll","pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})})})()</script>
+</body>
+</html>
