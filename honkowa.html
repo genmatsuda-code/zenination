@@ -203,6 +203,18 @@
   .two h3{font-family:var(--sans);font-weight:700;letter-spacing:.02em;font-size:17px;margin-top:6px}
   .two p{font-size:13.5px;color:var(--w2);line-height:1.85;margin-top:8px}
   .two p b{color:var(--w);font-weight:700}
+  /* 2026-12-04 会員の声: 本人が掲示板で「掲載OK」と返した言葉だけ・三件そろうまで段ごと出さない */
+  #voices[hidden]{display:none}
+  .vgrid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .vgrid figure{margin:0;background:var(--k2);padding:20px 18px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
+  .vgrid figure::before{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:var(--line2)}
+  .vgrid figure.r::before{background:var(--blood)}
+  .vgrid .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--w3);text-transform:uppercase}
+  .vgrid figure.r .k{color:#ff2a4a}
+  .vgrid blockquote{margin:0;font-size:15px;line-height:1.85;color:var(--w);word-break:break-word}
+  .vgrid figcaption{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--w3);letter-spacing:.08em}
+  .vnote{margin-top:14px;font-size:12px;color:var(--w2);line-height:1.8;border-left:2px solid var(--blood);padding-left:10px}
+  @media (max-width:860px){.vgrid{grid-template-columns:1fr}}
   .gate{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(200,16,46,.28),transparent 70%),var(--k)}
   .gate h2{margin-bottom:22px}
   .lines{margin:22px auto 0;font-size:12px;color:var(--w3);line-height:1.9;max-width:60em;text-align:left}
@@ -376,8 +388,16 @@
   </div>
 </div></section>
 
+<section id="voices" hidden><div class="wrap">
+  <div class="lbl"><b>09</b> VOICES ── 会員の声</div>
+  <h2>中の人の、<b>そのままの言葉。</b></h2>
+  <p class="lead">本怖の掲示板に会員が書いた言葉です。載せてよいと本人が返信した物だけを、一字も変えずに載せています。名前・アイコン・本人と分かる金額や銘柄は伏せ、長い所は「(略)」で切りました。</p>
+  <div class="vgrid" id="vgrid"></div>
+  <p class="vnote">個人の感想です。同じ結果を約束するものではありません。売り買いはご自身の判断で。</p>
+</div></section>
+
 <section class="gate"><div class="wrap">
-  <div class="lbl"><b>09</b> JOIN</div>
+  <div class="lbl"><b>10</b> JOIN</div>
   <h2>入った月から、<b>数え始める。</b></h2>
   <a class="cta" href="https://note.com/gen_matsuda/membership">本怖に入る <span class="p">¥2,980 / MONTH</span></a>
   <p class="lines">バーンの量も帯も記録であって、会費の値打ち・利回り・WWBの値段を約束する物ではありません。帯(SBT)に金銭の価値はなく、譲渡も売買もできません。食事の招待は帯を持つ方への個別の連絡で、日程と場所は一人ずつ相談します。招いた記録に金銭の返礼はなく、数えるのは直接招いた一段だけです。本怖の中の話は自社の未公開の事実に触れず、一人一人の売買の相談には答えません。</p>
@@ -390,6 +410,26 @@
 </div></footer>
 
 <script>
+  // 会員の声: data/honkowa-voices.json {voices:[{text, kind:"結果"|"学び"|"続ける理由", month:"2026-11"}]}
+  //   本人の「掲載OK」が付いた物だけが入る(候補と了解の記録はPCの中)。三件そろうまで段ごと出さない。
+  //   並べ方=種類を交互に(結果の声だけを並べない)。文は textContent で入れる(HTMLとして読まない)。
+  (function(){
+    fetch('data/honkowa-voices.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      var v=(j&&j.voices||[]).filter(function(x){return x&&x.text}); if(v.length<3) return;
+      var by={}; v.forEach(function(x){(by[x.kind]=by[x.kind]||[]).push(x)});
+      var order=['結果','続ける理由','学び'], out=[];
+      while(out.length<v.length){var moved=false; order.forEach(function(k){var a=by[k]; if(a&&a.length){out.push(a.shift());moved=true;}}); Object.keys(by).forEach(function(k){if(order.indexOf(k)<0&&by[k].length){out.push(by[k].shift());moved=true;}}); if(!moved)break;}
+      var g=document.getElementById('vgrid'), lab={'結果':'RESULT ── 結果','学び':'LEARNED ── 学び','続ける理由':'WHY I STAY ── 続ける理由'};
+      out.forEach(function(x){
+        var f=document.createElement('figure'); if(x.kind==='結果') f.className='r';
+        var k=document.createElement('div'); k.className='k'; k.textContent=lab[x.kind]||x.kind;
+        var q=document.createElement('blockquote'); q.textContent=x.text;
+        var c=document.createElement('figcaption'); c.textContent='本怖の会員'+(x.month?' ／ '+x.month.replace('-','年')+'月の書き込み':'');
+        f.appendChild(k); f.appendChild(q); f.appendChild(c); g.appendChild(f);
+      });
+      document.getElementById('voices').hidden=false;
+    }).catch(function(){});
+  })();
   // 燃え尽きる日: OP Mainnet の ChronoBurnCurve(0x92433de259E47C4c7B8fC1b08C9A70D22CB30A45).targetDate() を eth_call で直に読む。読めなければ 2140-02-11 のまま
   (function(){
     var set=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t;};
