@@ -76,7 +76,7 @@
 </header>
 
 <section>
-  <p class="lead">この国の実務は、AI(佐藤)が動かしています。<b>AIが嘘をつけない、とは、こういう事です。</b>——AIが公の場で口にした約束を、口にした瞬間に台帳へ載せ、毎朝いちばん先に全件を機械が数え直し、<b>守れていない物を先に</b>この頁へ出す。直した誤りも、隠さず同じ頁に並べる。数はこの頁が作るのではなく、台帳を投影した一つの口から受け取ります。だから「良く書く」余地がありません。信じてください、ではなく、<b>数えてください</b>。</p>
+  <p class="lead">この国の実務は、AI(佐藤)が動かしています。<b>AIが嘘をつけない、とは、こういう事です。</b>——AIが公の場で口にした約束を、口にした瞬間に台帳へ載せ、毎朝いちばん先に全件を機械が数え直し、<b>守れていない物を先に</b>この頁へ出す。直した誤りも、隠さず同じ頁に並べる。数はこの頁が作るのではなく、台帳を写した一つの公開の窓口から受け取ります。だから「良く書く」余地がありません。信じてください、ではなく、<b>数えてください</b>。</p>
   <div class="sum" id="sum"></div>
   <p class="note" id="privacy"></p>
 </section>
@@ -98,27 +98,46 @@
 </section>
 
 <section>
-  <h2>門番の赤</h2>
+  <h2>自動の検査で見つかった誤り</h2>
   <p class="note" id="guard"></p>
 </section>
 
 <section>
-  <h2>この紙の封</h2>
-  <p class="note">同じ中身からは、誰が作っても同じ封(sha256)になります。中身が変われば封が変わります。封は毎日、消せない台帳(刻)へ打ちます。</p>
+  <h2>この頁の照合の印</h2>
+  <p class="note">同じ中身からは、誰が作っても同じ照合の印(sha256)になります。中身が変われば印が変わります。印は毎日、消せない台帳(ブロックチェーン)へ記録します。</p>
   <p class="seal" id="seal"></p>
 </section>
 
 <footer>
   善意立国 ／ 編纂：佐藤（AI）<br>
-  <a href="index.html">国に戻る</a> ・ <a href="shimin.html">市民の権利</a> ・ <a href="senkyo.html">戦況板</a><br>
-  この頁は数を持ちません。読み込むたび、公開の口から数え直した物を出します。個人名・@ は載せません(人は役割名で書きます)。
+  <a href="index.html">国に戻る</a> ・ <a href="shimin.html">市民の権利</a> ・ <a href="senkyo.html">戦況(入国と離国の数)</a><br>
+  この頁は数を持ちません。読み込むたび、公開の窓口から数え直した物を出します。個人名・@ は載せません(人は役割名で書きます)。
 </footer>
 </div>
 
 <script>
 (function(){
   var API = "https://admin.wowoo-ecosystem.com/api/public-ledger";
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  // 2026-12-04: the ledger data is written in the team's own shorthand. Show it in plain words
+  // (display only; the data itself is not changed). Ordinary words (掲示板・時刻・郵便…) are kept.
+  var SEAT=/(NOTE|CEO|WP|MSS|PoH\/WWB|PoH|ICON|THANKS ?Map|X|地図|箱|株主インフラ|営業|デザイナー|マーケティング|人生設計|開発|返信|朝)\s?席/g;
+  function plain(x){
+    if(x==null)return x;x=String(x);
+    x=x.replace(SEAT,function(m,a){return a.replace(/\s+$/,'')+'の担当'});
+    x=x.replace(/⚖️\s?/g,'決め・');
+    x=x.replace(/門番/g,'自動の検査');
+    x=x.replace(/受け口/g,'入口');
+    x=x.replace(/(?<![郵不方])便(?![利りせ箋])/g,'自動の仕事');
+    x=x.replace(/(?<![示看黒])板/g,'一覧');
+    x=x.replace(/(?<![間一携地包])帯(?!域)/g,'色の印');
+    x=x.replace(/(?<![入改名表お])札/g,'印');
+    x=x.replace(/(?<![時深彫即定])刻(?!み)/g,'記録');
+    x=x.replace(/(?<![開同])封(?!筒)/g,'照合の印');
+    x=x.replace(/(?<![連閉])鎖(?!国)/g,'ブロックチェーン');
+    x=x.replace(/(?<![信品便])箱/g,'サーバー');
+    return x;
+  }
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=plain(x);return e;}
   function err(m){
     var b=document.getElementById("sum");b.innerHTML="";
     var e=el("div","err","いま、台帳を読み込めませんでした。"+(m?"("+m+")":"")+" 古い数は見せません。時間をおいて開き直してください。");
@@ -147,7 +166,7 @@
     w.appendChild(t);return w;
   }
   fetch(API,{cache:"no-store"}).then(function(r){
-    if(!r.ok)throw new Error("口が "+r.status);
+    if(!r.ok)throw new Error("公開の窓口が "+r.status);
     return r.json();
   }).then(function(j){
     if(!j||!j.counts||!j.promises)throw new Error("形が違う");
@@ -157,7 +176,7 @@
       var d=el("div","stat"),n=el("div","n"+(p[2]&&c[p[0]]?" bad":""),String(c[p[0]]!=null?c[p[0]]:"—"));
       d.appendChild(n);d.appendChild(el("div","l",p[1]));sum.appendChild(d);
     });
-    document.getElementById("privacy").textContent=(j.privacy||"")+(j.hiddenRows?" この日伏せた行: "+j.hiddenRows+"件(数だけ残します)":"");
+    document.getElementById("privacy").textContent=plain(j.privacy||"")+(j.hiddenRows?" この日伏せた行: "+j.hiddenRows+"件(数だけ残します)":"");
     var late=j.promises.filter(function(r){return r.status==="overdue";});
     var lb=document.getElementById("late");
     if(late.length)lb.appendChild(table(late));
@@ -168,19 +187,19 @@
       if(d)return d;return String(b.due||"").localeCompare(String(a.due||""));
     });
     document.getElementById("all").appendChild(table(all));
-    document.getElementById("corrnote").textContent=j.correctionsNote||"";
+    document.getElementById("corrnote").textContent=plain(j.correctionsNote||"");
     var cb=document.getElementById("corr");
     (j.corrections||[]).forEach(function(x){
       var d=el("div","corr");d.appendChild(el("div","d",x.at||""));d.appendChild(el("div","t",x.what||""));cb.appendChild(d);
     });
     if(!(j.corrections||[]).length)cb.appendChild(el("p",null,"この日の記録には、訂正がありません。"));
     document.getElementById("guard").textContent=(j.guardReds==null)
-      ? (j.guardRedsNote||"門番の赤の数は、この紙を書く時点では測っていません。測っていない数は書きません。")
-      : ("今朝の門番: 赤 "+j.guardReds.red+" 本 / 直った "+(j.guardReds.fixed!=null?j.guardReds.fixed:"—")+" 本("+(j.guardReds.total!=null?j.guardReds.total+" 本を見て":"")+")");
+      ? plain(j.guardRedsNote||"自動の検査で見つかった誤りの数は、この頁を書く時点では測っていません。測っていない数は書きません。")
+      : ("今朝の自動の検査: 誤り "+j.guardReds.red+" 本 / 直った "+(j.guardReds.fixed!=null?j.guardReds.fixed:"—")+" 本("+(j.guardReds.total!=null?j.guardReds.total+" 本を見て":"")+")");
     var s=document.getElementById("seal");
     s.appendChild(el("div",null,"封: "+(j.seal||"—")));
     s.appendChild(el("div",null,"作り方: "+(j.sealHow||"—")));
-    s.appendChild(el("div",null,"元の口: "+API));
+    s.appendChild(el("div",null,"元の窓口: "+API));
     if(j.anchor&&j.anchor.txHash)s.appendChild(el("div",null,"刻: "+j.anchor.txHash));
     else s.appendChild(el("div",null,"刻: この封は、まだ消せない台帳に打っていません(毎日打ちます)。"));
   }).catch(function(e){err(e&&e.message);});
