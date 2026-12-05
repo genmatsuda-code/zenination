@@ -213,6 +213,9 @@
   .vgrid figure.r .k{color:#ff2a4a}
   .vgrid blockquote{margin:0;font-size:15px;line-height:1.85;color:var(--w);word-break:break-word}
   .vgrid figcaption{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--w3);letter-spacing:.08em}
+  .vgrid figure[hidden]{display:none}
+  .vmore{margin-top:14px;width:100%;min-height:44px;background:transparent;border:1px solid var(--line2);color:var(--w);font-size:14px;letter-spacing:.12em;cursor:pointer}
+  .vmore:hover{border-color:var(--blood);color:#ff2a4a}
   .vnote{margin-top:14px;font-size:12px;color:var(--w2);line-height:1.8;border-left:2px solid var(--blood);padding-left:10px}
   @media (max-width:860px){.vgrid{grid-template-columns:1fr}}
   .gate{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(200,16,46,.28),transparent 70%),var(--k)}
@@ -391,7 +394,7 @@
 <section id="voices" hidden><div class="wrap">
   <div class="lbl"><b>09</b> VOICES ── 会員の声</div>
   <h2>中の人の、<b>そのままの言葉。</b></h2>
-  <p class="lead">本怖の掲示板に会員が書いた言葉です。載せてよいと本人が返信した物だけを、一字も変えずに載せています。名前・アイコン・本人と分かる金額や銘柄は伏せ、長い所は「(略)」で切りました。</p>
+  <p class="lead">本怖の掲示板に会員が書いた言葉です。掲示板で前もってお知らせした上で、言葉を変えずに載せています。お名前・アイコン・個人情報・個別の銘柄は出さず、本人と分かる金額は■で伏せ、長い所は「(略)」で切りました。載せた後でも、ご本人から取り下げの声があれば、すぐに外します。</p>
   <div class="vgrid" id="vgrid"></div>
   <p class="vnote">個人の感想です。同じ結果を約束するものではありません。売り買いはご自身の判断で。</p>
 </div></section>
@@ -427,6 +430,7 @@
         var c=document.createElement('figcaption'); c.textContent='本怖の会員'+(x.month?' ／ '+x.month.replace('-','年')+'月の書き込み':'');
         f.appendChild(k); f.appendChild(q); f.appendChild(c); g.appendChild(f);
       });
+      var figs=g.querySelectorAll('figure'); if(figs.length>6){ for(var i=6;i<figs.length;i++) figs[i].hidden=true; var mb=document.createElement('button'); mb.type='button'; mb.className='vmore'; mb.textContent='もっと読む('+(figs.length-6)+'件)'; mb.onclick=function(){for(var i=6;i<figs.length;i++) figs[i].hidden=false; mb.remove();}; g.parentNode.insertBefore(mb,g.nextSibling); }
       document.getElementById('voices').hidden=false;
     }).catch(function(){});
   })();
