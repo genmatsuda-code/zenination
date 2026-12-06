@@ -1,5 +1,5 @@
 {
-  "day": "2026-11-30",
+  "day": "2026-12-07",
   "base": "https://genmatsuda-code.github.io/zenination/",
   "site": {
     "sitemap": 200,
@@ -35,9 +35,11 @@
       "file": "kokumin.html",
       "url": "https://genmatsuda-code.github.io/zenination/kokumin.html",
       "status": 200,
-      "issues": [],
-      "title": "善意で稼ぐ国家の創出 ── 善意立国",
-      "descLen": 105
+      "issues": [
+        "meta description の長さ 167 字(50〜160 が目安)"
+      ],
+      "title": "AIだけでどこまで稼げるか ── 善意の鬼のカネ・研修と仕事つき(善意立国)",
+      "descLen": 167
     },
     {
       "file": "kuni.html",
@@ -51,9 +53,11 @@
       "file": "oni.html",
       "url": "https://genmatsuda-code.github.io/zenination/oni.html",
       "status": 200,
-      "issues": [],
-      "title": "AIだけでどこまで稼げるか ── 善意の鬼のカネ(善意立国)",
-      "descLen": 127
+      "issues": [
+        "meta description の長さ 189 字(50〜160 が目安)"
+      ],
+      "title": "AIだけでどこまで稼げるか ── 善意の鬼のカネ・研修と仕事つき(善意立国)",
+      "descLen": 189
     },
     {
       "file": "tokuten.html",
@@ -256,7 +260,7 @@
       "issues": [
         "meta description の長さ 39 字(50〜160 が目安)"
       ],
-      "title": "戦況板 ── 世紀の一戦松田元vs松田元",
+      "title": "戦況 ── 世紀の一戦松田元vs松田元",
       "descLen": 39
     },
     {
@@ -315,26 +319,27 @@
   ],
   "lighthouse": {
     "index": {
-      "performance": 92,
+      "performance": 100,
       "accessibility": 92,
       "best-practices": 96,
       "seo": 100
     },
     "kokumin": {
-      "performance": 100,
-      "accessibility": 100,
+      "performance": 99,
+      "accessibility": 95,
       "best-practices": 96,
       "seo": 100
     },
     "oni": {
-      "performance": 85,
-      "accessibility": 100,
+      "performance": 97,
+      "accessibility": 95,
       "best-practices": 96,
       "seo": 100
     }
   },
-  "total": 10,
+  "total": 12,
   "worse": [
-    "oni の performance 96→85"
+    "kokumin.html: meta description の長さ 167 字(50〜160 が目安)",
+    "oni.html: meta description の長さ 189 字(50〜160 が目安)"
   ]
 }
