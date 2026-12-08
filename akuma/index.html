@@ -65,6 +65,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .hero .foot .by strong{font-weight:600;color:var(--bone);font-size:15px;margin-right:.9em;letter-spacing:.3em}
 .hero .foot .scroll{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--gilt)}
 
+/* ── 帯(本の帯=頁でただ一枚の金の紙) ── */
+.obi{position:relative;background:linear-gradient(98deg,#a48b54 0%,#bfa66c 34%,#b39a62 58%,#9d8650 100%);color:#12100b;border-top:1px solid #d9c690;border-bottom:1px solid #6e5c31;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 34px 60px -34px #000;z-index:1}
+.obi::before,.obi::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(18,16,11,.5)}
+.obi::before{top:7px}.obi::after{bottom:7px}
+.obi .g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);max-width:1320px;margin:0 auto}
+.obi .cp{padding:58px 40px 54px 54px;border-right:1px solid rgba(18,16,11,.4);display:flex;flex-direction:column;justify-content:center}
+.obi .lab{color:#3b3018}.obi .lab b{color:#12100b}
+.obi .cp h2{font-weight:800;font-size:clamp(32px,4.6vw,72px);line-height:1.32;letter-spacing:.02em;white-space:nowrap;margin-top:18px}
+.obi .bd{padding:58px 54px 54px 52px}
+.obi .bd h3{font-weight:800;font-size:clamp(22px,2.5vw,36px);letter-spacing:.05em;line-height:1.5;white-space:nowrap}
+.obi .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.obi .tags li{border:1px solid rgba(18,16,11,.72);padding:6px 13px 5px;font-size:13px;font-weight:600;letter-spacing:.2em;line-height:1.6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.obi .bd p{font-size:15.5px;line-height:2.05;letter-spacing:.04em;color:#1a160e;text-wrap:pretty}
+.obi .bd p+p{margin-top:.7em}
+.obi .bd p.k{font-weight:800;font-size:17px;letter-spacing:.08em}
+br.m{display:none}
+
 /* ── あらすじ ── */
 .story{padding:150px 0 130px}
 .story .g{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:start}
@@ -241,6 +258,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   .hero .foot .by{font-size:11px;letter-spacing:.14em}
   .hero .foot .by strong{font-size:13px;letter-spacing:.2em}
   .hero .foot .scroll{display:none}
+  .obi .g{grid-template-columns:1fr}
+  .obi .cp{padding:50px 28px 34px;border-right:0;border-bottom:1px solid rgba(18,16,11,.4)}
+  .obi .cp h2{font-size:min(8.6vw,40px);margin-top:14px}
+  .obi .bd{padding:34px 28px 50px}
+  .obi .bd h3{font-size:23px}
+  .obi .tags li{font-size:12px;letter-spacing:.12em;padding:5px 10px 4px}
+  .obi .bd p{font-size:15px}
+  .obi .bd p.k{font-size:16px;letter-spacing:.02em;white-space:nowrap}
+  br.m{display:inline}
   .story{padding:96px 0 84px}
   .story .g{grid-template-columns:1fr;gap:44px}
   .story .g>.st{position:static}
@@ -322,6 +348,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   </div>
 </header>
 
+<!-- 帯 -->
+<section class="obi" aria-label="帯">
+  <div class="g">
+    <div class="cp rv">
+      <div class="lab">Finance Noir<b>金融ハードボイルド</b></div>
+      <h2>昇るのは、株価。<br>堕ちるのは、人間。</h2>
+    </div>
+    <div class="bd rv">
+      <h3>悪い奴が、全員出てくる。</h3>
+      <ul class="tags"><li>トクリュウ</li><li>マネロン</li><li>箱企業</li><li>共生者</li><li>極道</li><li>相場師</li><li>闇バイト</li><li>地下の両替</li><li>煽り屋</li></ul>
+      <p>闇バイトに応じた二十歳の大学生。<br>金に色はないと言い切る両替屋。<br>上場の看板だけを売る男。</p>
+      <p>いちばん新しい犯罪の担い手が、<br class="m">一つの上場会社に群がる。</p>
+      <p class="k">現代社会の病理を、金の流れで解剖する。</p>
+      <p>上場会社の経営者が、<br class="m">自分の立つ場所から見える闇を書いた。<br>経済犯罪の、最新の見取り図。</p>
+    </div>
+  </div>
+</section>
+
 <!-- あらすじ -->
 <section class="story">
   <div class="wrap g">
@@ -399,7 +443,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       </article>
 
       <article class="card">
-        <div class="ph"><img src="img/saya.jpg" alt="沙耶のイメージ" loading="lazy"></div>
+        <div class="ph"><img src="img/saya.jpg?v=4" alt="沙耶のイメージ" loading="lazy"></div>
         <span class="no">04</span>
         <div class="nm">沙耶<small>32</small></div>
         <div class="tx"><div class="role">シンガポールに住む女</div><p class="ln">借りを作らない。送られない。鍵を預けない。酒は一杯だけ。</p></div>
