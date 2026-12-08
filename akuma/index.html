@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>悪魔のファイナンス｜長編小説・全百二十話</title>
+<meta name="description" content="盟友が死んだ朝、俺の会社の株価は四パーセント上がった。資金が尽きるまで、残り百二十日。上場会社の社長が「株を刷って、コインを買いなさい」という一言に負けるまでの長編小説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0908; --ink2:#11100e; --ink3:#191714;
+  --bone:#e7e0d2; --bone2:#b9b1a2; --bone3:#7d766a;
+  --gilt:#b39a62; --gilt2:rgba(179,154,98,.42); --gilt3:rgba(179,154,98,.16);
+  --jade:#3f9a6c;
+  --min:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--min);font-weight:400;line-height:2;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"palt" 0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gilt);color:var(--ink)}
+html{scrollbar-width:thin;scrollbar-color:#3a352b var(--ink)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a352b}
+a:focus-visible,.page:focus-visible{outline:1px solid var(--gilt);outline-offset:4px}
+/* 余分な一手間=銀塩の粒。頁の全面に一枚 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:var(--gilt);text-transform:uppercase;font-weight:400}
+.lab b{font-family:var(--min);font-weight:600;letter-spacing:.3em;margin-left:1.2em;color:var(--bone2)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gilt2) 18%,var(--gilt2) 82%,transparent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ── 残り日数の帯(頁でただ一つの動き) ── */
+.clock{position:fixed;left:0;right:0;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;height:40px;padding:0 22px;background:rgba(10,9,8,.9);border-bottom:1px solid var(--gilt3);backdrop-filter:blur(6px);pointer-events:none}
+.clock .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:var(--bone2)}
+.clock .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.18em;color:var(--bone)}
+.clock .n i{font-style:normal;color:var(--gilt);font-size:10.5px;letter-spacing:.3em;margin-right:.9em}
+.clock .n em{font-style:normal;font-weight:500;font-size:19px;letter-spacing:.06em;display:inline-block;min-width:3ch;text-align:right}
+.clock .bar{position:absolute;left:0;top:0;height:1px;background:var(--gilt);width:100%;transform-origin:left;transform:scaleX(1)}
+
+/* ── 扉 ── */
+.hero{position:relative;height:min(100svh,1100px);min-height:640px;overflow:hidden;isolation:isolate}
+.hero .art{position:absolute;inset:0;z-index:-2;background:#000 url(img/floris_w.jpg) center 37%/cover no-repeat;filter:saturate(.82) contrast(1.06) brightness(.8)}
+.hero .veil{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(8,7,6,.93) 0%,rgba(8,7,6,.72) 30%,rgba(8,7,6,.12) 56%,rgba(8,7,6,.5) 80%,rgba(8,7,6,.9) 100%),
+  linear-gradient(180deg,rgba(8,7,6,.6) 0%,rgba(8,7,6,0) 26%,rgba(8,7,6,0) 62%,rgba(10,9,8,1) 100%)}
+.hero .frame{position:absolute;inset:18px;border:1px solid var(--gilt2);pointer-events:none}
+.hero .frame::before{content:"";position:absolute;inset:5px;border:1px solid var(--gilt3)}
+.hero .kick{position:absolute;left:54px;top:74px}
+.hero .kick p{font-size:13px;letter-spacing:.3em;color:var(--bone2);margin-top:12px;line-height:1.9}
+.title{position:absolute;right:clamp(46px,7vw,120px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-weight:800;font-size:min(12.6svh,21vw);line-height:1.16;letter-spacing:.04em;white-space:nowrap;color:var(--bone);text-shadow:0 2px 30px rgba(0,0,0,.75)}
+.title span{display:block}
+.title span+span{margin-top:.9em}
+.catch{position:absolute;left:54px;bottom:clamp(96px,15svh,150px);max-width:min(52vw,720px)}
+.catch h1{font-weight:600;font-size:clamp(25px,3.5vw,54px);line-height:1.62;letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.catch p{margin-top:20px;font-size:clamp(14px,1.25vw,17px);color:var(--bone2);letter-spacing:.14em;line-height:2.1}
+.hero .foot{position:absolute;left:54px;right:54px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero .foot .by{font-size:12.5px;letter-spacing:.24em;color:var(--bone2)}
+.hero .foot .by strong{font-weight:600;color:var(--bone);font-size:15px;margin-right:.9em;letter-spacing:.3em}
+.hero .foot .scroll{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--gilt)}
+
+/* ── あらすじ ── */
+.story{padding:150px 0 130px}
+.story .g{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:start}
+.story .g>.st{position:sticky;top:120px}
+.story h2{font-weight:800;font-size:clamp(38px,5.7vw,82px);line-height:1.34;letter-spacing:.03em;margin-top:26px;white-space:nowrap}
+.story .body p{font-size:17px;line-height:2.25;color:var(--bone);letter-spacing:.05em}
+.story .body p+p{margin-top:1.5em}
+.story .body p.q{font-size:clamp(19px,2.2vw,30px);font-weight:800;line-height:1.8;margin:1.5em 0 1.3em;padding:.3em 0 .3em 1em;border-left:1px solid var(--gilt);white-space:nowrap;letter-spacing:.02em}
+.story .two{margin-top:54px;border-top:1px solid var(--gilt3);padding-top:26px}
+.story .two p{font-size:14.5px;color:var(--bone2);letter-spacing:.1em;line-height:2.1}
+.story .two .ln{font-size:17px;color:var(--bone);margin-top:14px;letter-spacing:.08em}
+.story .two .ln span{display:block}
+
+/* ── 数字の帯 ── */
+.nums{border-top:1px solid var(--gilt3);border-bottom:1px solid var(--gilt3);background:var(--ink2)}
+.nums .g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gilt3)}
+.nums .c{background:var(--ink2);padding:46px 26px 40px}
+.nums .v{font-family:var(--mono);font-weight:300;font-variant-numeric:tabular-nums;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;color:var(--bone)}
+.nums .v small{font-family:var(--min);font-size:.26em;font-weight:600;margin-left:.3em;letter-spacing:.1em;color:var(--bone2)}
+.nums .d{margin-top:18px;font-size:13.5px;line-height:1.95;color:var(--bone2);letter-spacing:.06em}
+
+/* ── 台詞の帯 ── */
+.say{padding:140px 0;position:relative}
+.say blockquote{font-weight:800;font-size:clamp(30px,5.6vw,84px);line-height:1.45;letter-spacing:.03em}
+.say cite{display:block;margin-top:34px;font-style:normal;font-size:14px;letter-spacing:.24em;color:var(--bone2)}
+.say cite::before{content:"";display:inline-block;width:46px;height:1px;background:var(--gilt);vertical-align:middle;margin-right:18px}
+.say.r{text-align:right}
+.say.r cite::before{display:none}
+.say.r cite::after{content:"";display:inline-block;width:46px;height:1px;background:var(--gilt);vertical-align:middle;margin-left:18px}
+
+/* ── 登場人物 ── */
+.cast{padding:40px 0 150px}
+.cast .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px}
+.cast h2{font-weight:800;font-size:clamp(34px,5.2vw,74px);line-height:1.34;letter-spacing:.03em;margin-top:22px}
+.cast .head p{font-size:14px;color:var(--bone2);letter-spacing:.1em;max-width:22em;line-height:2.1;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gilt3);border:1px solid var(--gilt3)}
+.card{position:relative;background:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.card.lead{grid-column:span 2;grid-row:span 2}
+.card .ph{position:relative;overflow:hidden;aspect-ratio:4/5;background:#000}
+.card.lead .ph{aspect-ratio:auto;flex:1;min-height:0}
+.card .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.86);transition:transform 1.4s var(--ease),filter .6s}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.0) 45%,rgba(10,9,8,.86) 100%);box-shadow:inset 0 1px 0 rgba(231,224,210,.07)}
+.card .no{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--gilt);z-index:2}
+.card .nm{position:absolute;right:14px;top:14px;writing-mode:vertical-rl;font-weight:800;font-size:clamp(22px,2.3vw,34px);letter-spacing:.16em;line-height:1.1;z-index:2;white-space:nowrap;text-shadow:0 1px 18px rgba(0,0,0,.9);transition:color .5s}
+.card .nm small{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--bone2);margin-top:1.2em;text-orientation:mixed}
+.card.lead .nm{font-size:clamp(34px,4.6vw,66px);right:24px;top:24px}
+.card .tx{padding:18px 18px 22px;border-top:1px solid var(--gilt3);transition:border-color .5s}
+.card .role{font-size:11.5px;letter-spacing:.2em;color:var(--gilt);line-height:1.8}
+.card .ln{margin-top:8px;font-size:14px;line-height:1.9;color:var(--bone);letter-spacing:.04em}
+.card.lead .tx{padding:24px 26px 30px}
+.card.lead .ln{font-size:17px;line-height:2}
+.card.lead .ln b{display:block;font-weight:800;font-size:clamp(20px,2.2vw,28px);margin-top:10px;letter-spacing:.06em}
+@media(hover:hover){
+  .card:hover .ph img{transform:scale(1.045);filter:grayscale(1) contrast(1.12) brightness(1)}
+  .card:hover .nm{color:var(--gilt)}
+  .card:hover .tx{border-top-color:var(--gilt)}
+}
+.imgnote{margin-top:14px;font-size:11.5px;color:var(--bone3);letter-spacing:.12em}
+
+/* ── 裏の人物 ── */
+.under{margin-top:110px}
+.under h3{font-weight:800;font-size:clamp(24px,3vw,40px);letter-spacing:.06em;margin:18px 0 30px}
+.under ul{list-style:none;border-top:1px solid var(--gilt3)}
+.under li{display:grid;grid-template-columns:44px 9.5em 7.5em 1fr;gap:18px;align-items:baseline;padding:19px 4px;border-bottom:1px solid var(--gilt3);transition:background .4s,padding .5s var(--ease)}
+.under li .i{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--gilt)}
+.under li .n{font-weight:800;font-size:21px;letter-spacing:.14em}
+.under li .n small{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--bone3);margin-left:.7em;letter-spacing:.1em}
+.under li .r{font-size:12.5px;letter-spacing:.2em;color:var(--bone2)}
+.under li .w{font-size:15px;line-height:1.9;letter-spacing:.04em}
+@media(hover:hover){.under li:hover{background:var(--ink2);padding-left:14px}}
+
+/* ── 沙耶(頁で色を持つのは、絵と翡翠だけ) ── */
+.saya{position:relative;background:#000;border-top:1px solid var(--gilt3);border-bottom:1px solid var(--gilt3);overflow:hidden}
+.saya .g{display:grid;grid-template-columns:1fr 1fr;min-height:760px}
+.saya .pic{position:relative;overflow:hidden}
+.saya .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 78%;transform:scale(1.5);transform-origin:52% 70%;filter:saturate(1.1) brightness(.84) contrast(1.06)}
+.saya .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 55%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%)}
+.saya .tx{padding:120px 60px 110px 50px;display:flex;flex-direction:column;justify-content:center}
+.saya .lab{color:var(--jade)}
+.saya h2{font-weight:800;font-size:clamp(30px,3.9vw,56px);line-height:1.5;letter-spacing:.04em;margin:24px 0 36px}
+.saya .p{font-size:16px;color:var(--bone2);line-height:2.2;letter-spacing:.06em;max-width:28em}
+.saya ol{list-style:none;margin-top:40px;border-top:1px solid rgba(63,154,108,.3)}
+.saya ol li{display:grid;grid-template-columns:6em 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(63,154,108,.3)}
+.saya ol li span{font-size:12px;letter-spacing:.24em;color:var(--jade)}
+.saya ol li b{font-weight:600;font-size:clamp(19px,2vw,26px);letter-spacing:.06em}
+.saya .end{margin-top:30px;font-size:15px;letter-spacing:.1em;color:var(--bone)}
+
+/* ── 三部 ── */
+.parts{padding:150px 0 120px}
+.parts h2{font-weight:800;font-size:clamp(34px,5.2vw,74px);line-height:1.34;letter-spacing:.03em;margin:22px 0 60px}
+.parts .g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gilt3);border:1px solid var(--gilt3)}
+.part{background:var(--ink);padding:40px 30px 44px;position:relative}
+.part .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:var(--gilt)}
+.part h3{font-weight:800;font-size:clamp(34px,4.4vw,62px);letter-spacing:.08em;line-height:1.3;margin:16px 0 8px;white-space:nowrap}
+.part .ep{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--bone3)}
+.part ol{list-style:none;margin-top:28px;border-top:1px solid var(--gilt3)}
+.part ol li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--gilt3);font-size:15.5px;letter-spacing:.1em;align-items:baseline}
+.part ol li span{font-size:11.5px;letter-spacing:.14em;color:var(--bone3)}
+.part ol li.x i{display:block;height:1px;width:5.5em;background:var(--bone3);align-self:center}
+.part .hide{margin-top:14px;font-size:12px;letter-spacing:.14em;color:var(--bone3)}
+.parts .note{margin-top:26px;font-size:14.5px;color:var(--bone2);letter-spacing:.1em}
+
+/* ── 試し読み ── */
+.read{background:var(--bone);color:#15130f;padding:120px 0 110px;position:relative}
+.read .lab{color:#7a6534}
+.read .lab b{color:#55503f}
+.read h2{font-weight:800;font-size:clamp(28px,3.6vw,48px);letter-spacing:.06em;margin:18px 0 46px;line-height:1.5}
+.read .page{writing-mode:vertical-rl;height:560px;width:100%;overflow-x:auto;overflow-y:hidden;font-size:17.5px;line-height:2.05;letter-spacing:.05em;padding:6px 0 26px;border-top:1px solid rgba(21,19,15,.5);border-bottom:1px solid rgba(21,19,15,.5);scrollbar-width:thin;scrollbar-color:#7a6534 transparent}
+.read .page::-webkit-scrollbar{height:5px}
+.read .page::-webkit-scrollbar-thumb{background:#7a6534}
+.read .page p{text-indent:1em;margin:0}
+.read .page p.d{text-indent:0}
+.read .page p.gap{margin-right:2.05em}
+.read .page h4{font-weight:800;font-size:22px;letter-spacing:.14em;margin:0 1.2em 0 1.6em;padding-top:1.2em}
+.read .page h5{font-weight:600;font-size:17.5px;margin:0 .4em 0 1.6em;padding-top:3.2em}
+.read .page p.first{font-weight:800;font-size:25px;line-height:1.75;text-indent:0;margin-left:.5em}
+.read .page p.cut{text-indent:0;margin-right:2.6em;font-weight:800;font-size:21px;line-height:1.9}
+.read .page p.to{text-indent:0;margin-right:1.8em;font-size:13px;letter-spacing:.2em;color:#7a6534}
+.read .hint{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:#7a6534;display:flex;justify-content:space-between}
+
+/* ── 戸口 ── */
+.gate{position:relative;padding:150px 0 130px;overflow:hidden;isolation:isolate;text-align:left}
+.gate .art{position:absolute;inset:0;z-index:-2;background:#000 url(img/floris_w.jpg) center 78%/cover no-repeat;filter:saturate(.7) brightness(.5) contrast(1.1)}
+.gate .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,7,6,.95) 0%,rgba(8,7,6,.78) 46%,rgba(8,7,6,.3) 100%),linear-gradient(180deg,var(--ink) 0%,rgba(10,9,8,0) 22%,rgba(10,9,8,0) 70%,var(--ink) 100%)}
+.gate h2{font-weight:800;font-size:clamp(34px,5.6vw,84px);line-height:1.4;letter-spacing:.03em;margin:22px 0 30px}
+.gate .p{font-size:16.5px;line-height:2.2;color:var(--bone2);letter-spacing:.06em;max-width:31em}
+.btns{margin-top:50px;display:flex;flex-wrap:wrap;gap:16px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:22px;min-height:66px;padding:0 30px 0 32px;border-radius:2px;font-weight:800;font-size:17px;letter-spacing:.16em;transition:transform .5s var(--ease),background .35s,color .35s,box-shadow .5s}
+.btn i{font-style:normal;font-family:var(--mono);font-weight:400;transition:transform .5s var(--ease)}
+.btn.main{background:var(--bone);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 14px 40px -18px rgba(0,0,0,.9)}
+.btn.sub{border:1px solid var(--gilt2);color:var(--bone)}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover i{transform:translateX(6px)}
+  .btn.main:hover{background:var(--gilt);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 44px -18px rgba(0,0,0,1)}
+  .btn.sub:hover{background:rgba(179,154,98,.1);border-color:var(--gilt)}
+}
+.gate .fine{margin-top:22px;font-size:13px;letter-spacing:.1em;color:var(--bone2)}
+
+/* ── 奥付 ── */
+.colo{padding:70px 0 90px;border-top:1px solid var(--gilt3)}
+.colo .g{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.colo dl{display:grid;grid-template-columns:6.5em 1fr;row-gap:12px;font-size:14px;letter-spacing:.08em}
+.colo dt{color:var(--gilt);font-size:12px;letter-spacing:.24em;padding-top:2px}
+.colo dd{color:var(--bone)}
+.colo .sm{font-size:12px;line-height:2.1;color:var(--bone3);letter-spacing:.08em}
+.colo .sm p+p{margin-top:.6em}
+
+/* 入り(一度だけ・控えめ) */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ── 電話の幅 ── */
+@media(max-width:860px){
+  .wrap{padding:0 22px}
+  .clock{padding:9px 16px}
+  .clock .t{display:none}
+  .clock{justify-content:flex-end}
+  .hero{max-height:none;min-height:0;height:max(100svh,780px)}
+  .hero .frame{inset:10px}
+  .hero .art{background-size:auto 126%;background-position:56% 42%}
+  .hero .veil{background:
+    linear-gradient(180deg,rgba(8,7,6,.78) 0%,rgba(8,7,6,.12) 24%,rgba(8,7,6,.2) 48%,rgba(10,9,8,.94) 76%,rgba(10,9,8,1) 100%),
+    linear-gradient(90deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,0) 40%,rgba(8,7,6,.62) 100%)}
+  .hero .kick{left:28px;top:56px}
+  .hero .kick p{font-size:11.5px;letter-spacing:.24em}
+  .title{right:24px;top:84px;transform:none;font-size:min(15.5vw,72px)}
+  .title span+span{margin-top:.2em}
+  .catch{left:28px;right:28px;bottom:104px;max-width:none}
+  .catch h1{font-size:clamp(21px,6.3vw,27px);line-height:1.68}
+  .catch p{font-size:12.5px;margin-top:12px;letter-spacing:.1em;line-height:1.95}
+  .hero .foot{left:28px;right:28px;bottom:32px}
+  .hero .foot .by{font-size:11px;letter-spacing:.14em}
+  .hero .foot .by strong{font-size:13px;letter-spacing:.2em}
+  .hero .foot .scroll{display:none}
+  .story{padding:96px 0 84px}
+  .story .g{grid-template-columns:1fr;gap:44px}
+  .story .g>.st{position:static}
+  .story .body p.q{font-size:min(4.9vw,20px);letter-spacing:0;padding-left:.8em}
+  .story .body p{font-size:16px;line-height:2.15}
+  .nums .g{grid-template-columns:1fr 1fr}
+  .nums .c{padding:32px 18px 28px}
+  .nums .d{font-size:12px;letter-spacing:.02em}
+  .saya .tx{min-width:0}
+  .saya .p{font-size:15px;letter-spacing:.03em}
+  .saya ol li{grid-template-columns:3.6em 1fr;gap:8px}
+  .saya ol li span{letter-spacing:.1em}
+  .saya ol li b{font-size:16px;letter-spacing:0;white-space:nowrap;min-width:0}
+  .saya .pic img{filter:saturate(1.1) brightness(.72) contrast(1.08)}
+  .say{padding:92px 0}
+  .cast{padding:20px 0 96px}
+  .cast .head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:30px}
+  .grid{grid-template-columns:1fr 1fr}
+  .card.lead{grid-column:span 2;grid-row:auto}
+  .card.lead .ph{aspect-ratio:4/4.4;flex:none}
+  .card .tx{padding:13px 12px 16px}
+  .card .ln{font-size:13px;line-height:1.85}
+  .card .role{font-size:10.5px;letter-spacing:.12em}
+  .card .nm{right:9px;top:10px;font-size:21px}
+  .card .no{left:11px;top:10px}
+  .under{margin-top:76px}
+  .under li{grid-template-columns:30px 1fr;gap:4px 10px;padding:16px 2px}
+  .under li .r{grid-column:2}
+  .under li .w{grid-column:2;font-size:14.5px}
+  .saya .g{grid-template-columns:1fr;min-height:0}
+  .saya .pic{height:92vw;max-height:520px}
+  .saya .pic::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,#000 100%)}
+  .saya .tx{padding:20px 22px 84px}
+  .parts{padding:96px 0 84px}
+  .parts h2{margin-bottom:36px}
+  .parts .g{grid-template-columns:1fr}
+  .part{padding:30px 22px 32px}
+  .read{padding:84px 0 76px}
+  .read .page{height:470px;font-size:16.5px}
+  .read .page p.first{font-size:21px}
+  .read .page p.cut{font-size:18.5px}
+  .gate{padding:104px 0 96px}
+  .gate .veil{background:linear-gradient(180deg,var(--ink) 0%,rgba(8,7,6,.82) 22%,rgba(8,7,6,.82) 80%,var(--ink) 100%)}
+  .btn{width:100%;justify-content:space-between;font-size:15.5px;letter-spacing:.1em;padding:0 20px 0 22px}
+  .colo .g{grid-template-columns:1fr;gap:36px}
+}
+/* 通しの絵を撮る時(とても背の高い窓)は、扉を一画面ぶんに固定する */
+@media(min-height:2400px){.hero{height:900px!important;min-height:0}.title{font-size:112px}}
+@media(min-height:2400px) and (max-width:860px){.hero{height:812px!important}.title{font-size:min(15.5vw,72px)}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V14PVPLDK9');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{page_path:location.pathname,transport_type:'beacon'});}catch(_){}},true);</script>
+</head>
+<body>
+
+<div class="clock" aria-hidden="true">
+  <span class="bar" id="bar"></span>
+  <span class="t">悪魔のファイナンス</span>
+  <span class="n"><i>資金が尽きるまで、残り</i><em id="days">120</em>日</span>
+</div>
+
+<!-- 扉 -->
+<header class="hero">
+  <div class="art" role="img" aria-label="フランス・フロリス『反逆天使の墜落』(1554年)"></div>
+  <div class="veil"></div>
+  <div class="frame"></div>
+  <div class="kick">
+    <div class="lab">A Novel<b>長編小説</b></div>
+    <p>全百二十話<br>金融ハードボイルド</p>
+  </div>
+  <div class="title" aria-label="悪魔のファイナンス"><span>悪魔の</span><span>ファイナンス</span></div>
+  <div class="catch">
+    <h1>盟友が死んだ朝、<br>俺の会社の株価は<br>四パーセント上がった。</h1>
+    <p>資金が尽きるまで、残り百二十日。<br>善意を語ってきた社長が、悪魔の金に手を伸ばす。</p>
+  </div>
+  <div class="foot">
+    <div class="by"><strong>松田元・佐藤</strong>共著 ／ 上場会社の経営者とAIの共作</div>
+    <div class="scroll">SCROLL ↓</div>
+  </div>
+</header>
+
+<!-- あらすじ -->
+<section class="story">
+  <div class="wrap g">
+    <div class="rv st">
+      <div class="lab">Story<b>あらすじ</b></div>
+      <h2>善意は、<br>誰が<br>払うのか。</h2>
+    </div>
+    <div class="body rv">
+      <p>クアラルンプール、午前七時五分。上場会社アマネ・ホールディングスの社長・瀬尾彰は、自分のジムの階段で、十一件の着信を見る。盟友であり、会社の金庫番だった鷲尾恭介が、死んだ。</p>
+      <p>鷲尾が一人で預かっていた三億円が、消えている。社員は四百人。銀行は手を引き、監査法人は降りる。会社に残された時間が、目の前で削られていく。</p>
+      <p>そこへ、一度も声を荒らげたことのない男が、救いの手を差し出す。</p>
+      <p class="q">「株を刷って、コインを買いなさい。」</p>
+      <p>法には触れない。規則の線の、ぎりぎり内側。断れば四百人が路頭に迷い、受ければ自分が語ってきた善意が嘘になる。</p>
+      <p>これは、一人の経営者が、たった一言に負けるまでの百二十日の記録である。</p>
+      <div class="two">
+        <p>この小説は、どの話も二行で終わる。<br>ひとつは、衝撃の事実。もうひとつは、残り日数。</p>
+        <div class="ln"><span>誰かが、鷲尾の死を知っていた。俺より先に。</span><span>資金が尽きるまで、残り百二十日。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 数字 -->
+<section class="nums">
+  <div class="g">
+    <div class="c rv"><div class="v">120<small>日</small></div><p class="d">資金が尽きるまで。<br>物語の始まりの数字。</p></div>
+    <div class="c rv"><div class="v">400<small>人</small></div><p class="d">瀬尾の署名ひとつに<br>暮らしを預ける社員。</p></div>
+    <div class="c rv"><div class="v">24.9<small>%</small></div><p class="d">株主に一度も聞かずに<br>株を刷れる線の内側。</p></div>
+    <div class="c rv"><div class="v">15:25</div><p class="d">売買が成立しない、<br>一日の終わりの五分間。</p></div>
+  </div>
+</section>
+
+<!-- 台詞 一 -->
+<section class="say">
+  <div class="wrap rv">
+    <blockquote>「善意に値段が<br>つかないのは、<br>誰かが黙って<br>払っているからだ。」</blockquote>
+    <cite>桐生翁(九十一歳)鎌倉の先生</cite>
+  </div>
+</section>
+
+<!-- 登場人物 -->
+<section class="cast" id="cast">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="lab">Cast<b>登場人物</b></div>
+        <h2>全員が、<br>何かを払っている。</h2>
+      </div>
+      <p>社長、金庫番、財務の責任者。追う者、裁く者、差し出す者。そして、何者か分からない女が一人。</p>
+    </div>
+
+    <div class="grid rv">
+      <article class="card lead">
+        <div class="ph"><img src="img/seo.jpg" alt="瀬尾彰のイメージ" loading="lazy"></div>
+        <span class="no">01</span>
+        <div class="nm">瀬尾彰<small>45</small></div>
+        <div class="tx">
+          <div class="role">主人公 ／ アマネ・ホールディングス社長</div>
+          <p class="ln">昼は上場会社の社長。夜は、クアラルンプールの古い商店の二階で、ミットを持つ。二十八の冬に、最初の会社を潰している。<b>「善意は高くつく。だから払う。」</b></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/washio.jpg" alt="鷲尾恭介のイメージ" loading="lazy"></div>
+        <span class="no">02</span>
+        <div class="nm">鷲尾恭介<small>46</small></div>
+        <div class="tx"><div class="role">盟友 ／ 会社の金庫番</div><p class="ln">数えられるものは、何でも数える男。「人を殴りたくなったら、これを殴れ。」</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/makabe.jpg" alt="真壁律子のイメージ" loading="lazy"></div>
+        <span class="no">03</span>
+        <div class="nm">真壁律子<small>36</small></div>
+        <div class="tx"><div class="role">財務の責任者</div><p class="ln">用のない電話をかけない。「はず」という言葉を使わない。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/saya.jpg" alt="沙耶のイメージ" loading="lazy"></div>
+        <span class="no">04</span>
+        <div class="nm">沙耶<small>38</small></div>
+        <div class="tx"><div class="role">シンガポールに住む女</div><p class="ln">借りを作らない。送られない。鍵を預けない。酒は一杯だけ。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/kuga.jpg" alt="久我正臣のイメージ" loading="lazy"></div>
+        <span class="no">05</span>
+        <div class="nm">久我正臣<small>68</small></div>
+        <div class="tx"><div class="role">再生ファンドの代表</div><p class="ln">一度も声を荒らげたことがない。穏やかな声のまま、救いの手を差し出す。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/sensei.jpg" alt="桐生翁のイメージ" loading="lazy"></div>
+        <span class="no">06</span>
+        <div class="nm">桐生翁<small>91</small></div>
+        <div class="tx"><div class="role">鎌倉の先生</div><p class="ln">三時に起きて墨を磨る。金の話を一度もしない。「人は事の上で磨かれる。」</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/azmi.jpg" alt="アズミのイメージ" loading="lazy"></div>
+        <span class="no">07</span>
+        <div class="nm">アズミ<small>19</small></div>
+        <div class="tx"><div class="role">瀬尾のジムの若い格闘家</div><p class="ln">帰れと言っても帰らない。嘘が顔に出る。得意は右のストレート。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/akiba.jpg" alt="秋庭慎一のイメージ" loading="lazy"></div>
+        <span class="no">08</span>
+        <div class="nm">秋庭慎一<small>54</small></div>
+        <div class="tx"><div class="role">証券取引等監視委員会の調査官</div><p class="ln">急がない。相手に喋らせる。酒は飲むが、酔わない。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="img/mizuki.jpg" alt="水城透のイメージ" loading="lazy"></div>
+        <span class="no">09</span>
+        <div class="nm">水城透<small>32</small></div>
+        <div class="tx"><div class="role">取引所の上場部の担当</div><p class="ln">資料から目を上げない。日付を二度言う。悪意が無い。</p></div>
+      </article>
+    </div>
+    <p class="imgnote">人物の写真は、すべてイメージです(実在の人物ではありません)。</p>
+
+    <div class="under rv">
+      <div class="lab">Underworld<b>裏の人物</b></div>
+      <h3>表に名前の出ない、九人。</h3>
+      <ul>
+        <li><span class="i">10</span><span class="n">蛭田<small>55</small></span><span class="r">古い極道</span><span class="w">「昔は、殺すなら自分の手でやったもんだ。」</span></li>
+        <li><span class="i">11</span><span class="n">根津<small>74</small></span><span class="r">老相場師</span><span class="w">「相場ってのはな、人の弱さを売り買いするもんだ。」</span></li>
+        <li><span class="i">12</span><span class="n">陳偉龍</span><span class="r">運ぶ男</span><span class="w">よく笑う。手数料の計算が速い。何でも記録に残す。</span></li>
+        <li><span class="i">13</span><span class="n">マダム・ホー</span><span class="r">両替屋</span><span class="w">「金に色はない。色があるのは人間の方だ。」</span></li>
+        <li><span class="i">14</span><span class="n">黒沢<small>58</small></span><span class="r">元刑事の探偵</span><span class="w">口は悪い。原本を大事にして、写しを取らない。</span></li>
+        <li><span class="i">15</span><span class="n">坂巻<small>61</small></span><span class="r">箱を売る男</span><span class="w">腰が低い。自分を悪人だと思っていない。</span></li>
+        <li><span class="i">16</span><span class="n">KENTO<small>29</small></span><span class="r">煽る男</span><span class="w">信じていない事を、信じている声で言える。</span></li>
+        <li><span class="i">17</span><span class="n">ヨシ<small>25</small></span><span class="r">集める男</span><span class="w">愛想がいい。兄貴のように振る舞う。泣かない。</span></li>
+        <li><span class="i">18</span><span class="n">ハルト<small>20</small></span><span class="r">大学生</span><span class="w">まじめ。断れない。写真で見るより、幼い。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 沙耶 -->
+<section class="saya">
+  <div class="g">
+    <div class="pic"><img src="img/jade.jpg" alt="古い翡翠の腕輪のイメージ" loading="lazy"></div>
+    <div class="tx rv">
+      <div class="lab">Saya<b>沙耶</b></div>
+      <h2>何をして<br>食べているのか、<br>誰も知らない。</h2>
+      <p class="p">黒い服。印の付いた物を、何も身に着けない。古い翡翠の腕輪が、一つだけ。仕事を聞かれるたびに、違う答えを返す。</p>
+      <ol>
+        <li><span>一度目</span><b>「人に会う」</b></li>
+        <li><span>二度目</span><b>「人のお金を、少しだけ動かすの」</b></li>
+        <li><span>三度目</span><b>「数を数えるの」</b></li>
+      </ol>
+      <p class="end">彼女は、一度も嘘をついていない。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 台詞 二 -->
+<section class="say r">
+  <div class="wrap rv">
+    <blockquote>「上場廃止も、<br>手続きとしては<br>問題ありません。」</blockquote>
+    <cite>水城透(三十二歳)取引所の上場部</cite>
+  </div>
+</section>
+
+<!-- 三部 -->
+<section class="parts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv">
+      <div class="lab">Contents<b>全三部・二十章・百二十話</b></div>
+      <h2>器。ハコ。<br>善意の値段。</h2>
+    </div>
+    <div class="g rv">
+      <div class="part">
+        <div class="pn">PART 1</div>
+        <h3>器</h3>
+        <div class="ep">EP. 001 — 034</div>
+        <ol>
+          <li><span>第一章</span>残り百二十日</li>
+          <li><span>第二章</span>遺品</li>
+          <li><span>第三章</span>残り四か月</li>
+          <li><span>第四章</span>器</li>
+          <li><span>第五章</span>師と情報屋</li>
+          <li><span>第六章</span>包囲</li>
+        </ol>
+      </div>
+      <div class="part">
+        <div class="pn">PART 2</div>
+        <h3>ハコ</h3>
+        <div class="ep">EP. 035 — 082</div>
+        <ol>
+          <li><span>第七章</span>注記</li>
+          <li><span>第八章</span>シンガポール</li>
+          <li><span>第九章</span>二人の訪問者</li>
+          <li><span>第十章</span>運び屋</li>
+          <li><span>第十一章</span>正論</li>
+          <li><span>第十二章</span>両替屋</li>
+          <li><span>第十三章</span>真相</li>
+          <li><span>第十四章</span>前夜</li>
+        </ol>
+      </div>
+      <div class="part">
+        <div class="pn">PART 3</div>
+        <h3>善意の値段</h3>
+        <div class="ep">EP. 083 — 120</div>
+        <ol>
+          <li><span>第十五章</span>署名</li>
+          <li><span>第十六章</span>宴</li>
+          <li><span>第十七章</span>自分の手</li>
+          <li class="x"><span>第十八章</span><i></i></li>
+          <li class="x"><span>第十九章</span><i></i></li>
+          <li><span>最終章</span>器</li>
+        </ol>
+        <p class="hide">第十八章と第十九章の題は、伏せてあります。</p>
+      </div>
+    </div>
+    <p class="note rv">日数は、全篇でただ一度だけ増える。</p>
+  </div>
+</section>
+
+<!-- 試し読み -->
+<section class="read" id="read">
+  <div class="wrap">
+    <div class="lab">Episode 001<b>試し読み</b></div>
+    <h2>第一話の、はじめの頁。</h2>
+    <div class="page" id="page" tabindex="0" aria-label="第一話の冒頭(縦書き・横に送って読む)">
+      <h4>第一章　残り百二十日</h4>
+      <h5>一</h5>
+      <p class="first">盟友が死んだ朝、<br>俺の会社の株価は四パーセント上がった。</p>
+      <p>理由は誰にも分からなかった。分かる必要もない。市場はいつも、理由より先に動く。</p>
+      <p class="gap">午前七時五分。俺はジムの階段を上がっていた。</p>
+      <p>ジムは、クアラルンプールの古い商店の並びの二階にある。一階は食堂で、夜明け前から鉄板で薄いパンを焼いている。階段には澄ましバターの匂いがいつもたまっていて、その朝も匂いは同じだった。表の通りを、出勤のバイクが音を重ねて抜けていった。</p>
+      <p>踊り場で携帯を出した。夜のあいだは音を切ってある。十年前からそうしている。夜中の電話が良い知らせだったことは、一度もない。</p>
+      <p>画面に、着信が十一件並んでいた。現地の警察が二件。東京の真壁が八件。知らない番号が一件。</p>
+      <p>真壁はうちの財務の責任者で、用のない電話をかけない女だ。八件は、八件分の用があるということだった。</p>
+      <p>留守電は一つだけ残っていた。</p>
+      <p class="d">「社長、鷲尾さんのことはお聞きになりましたか。それと、株価が――」</p>
+      <p>録音はそこで切れていた。</p>
+      <p>鷲尾さんのこと、と真壁は言った。鷲尾さんが、とは言わなかった。</p>
+      <p>俺はジムの鍵を回した。</p>
+      <p class="gap">シャッターを上げ、明かりをつけた。</p>
+      <p>蛍光灯が端から順に点いていく。リングが一つ。ミットの棚。壁の鏡には、きのうの誰かの汗の跡が残っている。サンドバッグが五本、黙って吊るされていた。</p>
+      <p>いちばん奥の一本は、鷲尾がよこした物だ。</p>
+      <p>六年前、このジムを開けた日のことだ。雨季だった。鷲尾は四十キロの革の袋を自分で担いで、この階段を上がってきた。エレベーターはない。背広の肩が、袋の形にぬれていた。</p>
+      <p class="d">「人を殴りたくなったら、これを殴れ」</p>
+      <p>鷲尾はそう言って、床に袋を下ろした。それから十分ほど、疲弊して口がきけなかった。証券会社にいたころから、体を使うことだけは何をやらせても駄目な男だった。</p>
+      <p>袋を吊るす金具は俺が打った。鷲尾は下で脚立を押さえながら、天井のはりの本数を数えていた。数えられるものは何でも数える男だった。</p>
+      <p>六年前の話は、それだけだ。</p>
+      <p class="to">(中略・第一話の終わりの二行)</p>
+      <p class="cut">誰かが、鷲尾の死を知っていた。俺より先に。</p>
+      <p class="cut" style="margin-right:0">資金が尽きるまで、残り百二十日。</p>
+    </div>
+    <div class="hint"><span>← 左へ送って読む</span><span>EP. 001 / 120</span></div>
+  </div>
+</section>
+
+<!-- 戸口 -->
+<section class="gate" id="gate">
+  <div class="art"></div><div class="veil"></div>
+  <div class="wrap rv">
+    <div class="lab">Read<b>続きを読む</b></div>
+    <h2>第二話で、残りは<br>九十一日になる。</h2>
+    <p class="p">『悪魔のファイナンス』は、善意立国の中で連載します。国民になると、第一話から最終話まで、全百二十話を読めます。</p>
+    <div class="btns">
+      <a class="btn main" id="cv" href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になって、全話を読む<i>→</i></a>
+      <a class="btn sub" href="#read">第一話を、もう一度<i>↑</i></a>
+    </div>
+    <p class="fine">月2,980円。いつでもやめられます。</p>
+  </div>
+</section>
+
+<!-- 奥付 -->
+<footer class="colo">
+  <div class="wrap g">
+    <dl>
+      <dt>書名</dt><dd>悪魔のファイナンス</dd>
+      <dt>著者</dt><dd>松田元・佐藤(上場会社の経営者とAIの共作)</dd>
+      <dt>構成</dt><dd>全三部・二十章・百二十話</dd>
+      <dt>掲載</dt><dd>善意立国(国民向けの連載)</dd>
+    </dl>
+    <div class="sm">
+      <p>この物語はフィクションです。登場する人物・会社・団体は、すべて架空のものです。特定の株式や暗号資産の売買を勧めるものではありません。</p>
+      <p>人物と腕輪の写真は、イメージです(AIで作った絵で、実在の人物ではありません)。</p>
+      <p>扉の絵: フランス・フロリス『反逆天使の墜落』1554年、アントワープ王立美術館蔵(パブリックドメイン・Wikimedia Commons より)。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 残り日数=頁を下るほど減る。扉で120、戸口で1。
+  var d=document.getElementById('days'),b=document.getElementById('bar'),g=document.getElementById('gate');
+  function tick(){
+    var end=g.getBoundingClientRect().top+window.scrollY-window.innerHeight*0.45;
+    var p=Math.max(0,Math.min(1,window.scrollY/Math.max(1,end)));
+    var n=Math.round(120-119*p);
+    d.textContent=String(n).padStart(3,'0').replace(/^0+(?=\d)/,function(z){return z.replace(/0/g,' ')});
+    b.style.transform='scaleX('+(n/120)+')';
+  }
+  var raf=0;addEventListener('scroll',function(){if(!raf){raf=requestAnimationFrame(function(){raf=0;tick()})}},{passive:true});
+  addEventListener('resize',tick);tick();
+  // 入り
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
+  }else{els.forEach(function(e){e.classList.add('on')})}
+  // 試し読みの縦書き=縦の車輪で横へ送る(端に着いたら頁の送りに戻す)
+  var pg=document.getElementById('page');
+  pg.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    var max=pg.scrollWidth-pg.clientWidth,x=Math.abs(pg.scrollLeft);
+    if((e.deltaY>0&&x<max-1)||(e.deltaY<0&&x>1)){pg.scrollLeft-=e.deltaY;e.preventDefault()}
+  },{passive:false});
+})();
+</script>
+</body>
+</html>
