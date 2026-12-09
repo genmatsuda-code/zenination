@@ -145,13 +145,16 @@ br.m{display:none}
 .under{margin-top:110px}
 .under h3{font-weight:800;font-size:clamp(24px,3vw,40px);letter-spacing:.06em;margin:18px 0 30px}
 .under ul{list-style:none;border-top:1px solid var(--gilt3)}
-.under li{display:grid;grid-template-columns:44px 9.5em 7.5em 1fr;gap:18px;align-items:baseline;padding:19px 4px;border-bottom:1px solid var(--gilt3);transition:background .4s,padding .5s var(--ease)}
+.under li{display:grid;grid-template-columns:96px 44px 9.5em 7.5em 1fr;gap:18px;align-items:center;padding:19px 4px;border-bottom:1px solid var(--gilt3);transition:background .4s,padding .5s var(--ease)}
+.under li .f{display:block;width:96px;aspect-ratio:4/5;overflow:hidden;background:#000;border:1px solid var(--gilt3)}
+.under li .f img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);transition:filter .6s,transform 1.2s var(--ease)}
 .under li .i{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--gilt)}
 .under li .n{font-weight:800;font-size:21px;letter-spacing:.14em}
 .under li .n small{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--bone3);margin-left:.7em;letter-spacing:.1em}
 .under li .r{font-size:12.5px;letter-spacing:.2em;color:var(--bone2)}
 .under li .w{font-size:15px;line-height:1.9;letter-spacing:.04em}
-@media(hover:hover){.under li:hover{background:var(--ink2);padding-left:14px}}
+@media(hover:hover){.under li:hover{background:var(--ink2);padding-left:14px}.under li:hover .f img{filter:grayscale(1) contrast(1.12) brightness(1);transform:scale(1.06)}}
+.under .imgnote{margin-top:14px}
 
 /* ── 沙耶(頁で色を持つのは、絵と翡翠だけ) ── */
 .saya{position:relative;background:#000;border-top:1px solid var(--gilt3);border-bottom:1px solid var(--gilt3);overflow:hidden}
@@ -293,7 +296,9 @@ br.m{display:none}
   .card .nm{right:9px;top:10px;font-size:21px}
   .card .no{left:11px;top:10px}
   .under{margin-top:76px}
-  .under li{grid-template-columns:30px 1fr;gap:4px 10px;padding:16px 2px}
+  .under li{grid-template-columns:76px 1fr;gap:4px 14px;padding:16px 2px;align-items:start}
+  .under li .f{width:76px;grid-row:1/5;grid-column:1}
+  .under li .i,.under li .n{grid-column:2}
   .under li .r{grid-column:2}
   .under li .w{grid-column:2;font-size:14.5px}
   .saya .g{grid-template-columns:1fr;min-height:0}
@@ -490,16 +495,17 @@ br.m{display:none}
       <div class="lab">Underworld<b>裏の人物</b></div>
       <h3>表に名前の出ない、九人。</h3>
       <ul>
-        <li><span class="i">10</span><span class="n">蛭田<small>55</small></span><span class="r">古い極道</span><span class="w">「昔は、殺すなら自分の手でやったもんだ。」</span></li>
-        <li><span class="i">11</span><span class="n">根津<small>74</small></span><span class="r">老相場師</span><span class="w">「相場ってのはな、人の弱さを売り買いするもんだ。」</span></li>
-        <li><span class="i">12</span><span class="n">陳偉龍</span><span class="r">運ぶ男</span><span class="w">よく笑う。手数料の計算が速い。何でも記録に残す。</span></li>
-        <li><span class="i">13</span><span class="n">マダム・ホー</span><span class="r">両替屋</span><span class="w">「金に色はない。色があるのは人間の方だ。」</span></li>
-        <li><span class="i">14</span><span class="n">黒沢<small>58</small></span><span class="r">元刑事の探偵</span><span class="w">口は悪い。原本を大事にして、写しを取らない。</span></li>
-        <li><span class="i">15</span><span class="n">坂巻<small>61</small></span><span class="r">箱を売る男</span><span class="w">腰が低い。自分を悪人だと思っていない。</span></li>
-        <li><span class="i">16</span><span class="n">KENTO<small>29</small></span><span class="r">煽る男</span><span class="w">信じていない事を、信じている声で言える。</span></li>
-        <li><span class="i">17</span><span class="n">ヨシ<small>25</small></span><span class="r">集める男</span><span class="w">愛想がいい。兄貴のように振る舞う。泣かない。</span></li>
-        <li><span class="i">18</span><span class="n">ハルト<small>20</small></span><span class="r">大学生</span><span class="w">まじめ。断れない。写真で見るより、幼い。</span></li>
+        <li><span class="f"><img src="img/hiruta.jpg" alt="蛭田のイメージ" loading="lazy"></span><span class="i">10</span><span class="n">蛭田<small>55</small></span><span class="r">古い極道</span><span class="w">「昔は、殺すなら自分の手でやったもんだ。」</span></li>
+        <li><span class="f"><img src="img/nezu.jpg" alt="根津のイメージ" loading="lazy"></span><span class="i">11</span><span class="n">根津<small>74</small></span><span class="r">老相場師</span><span class="w">「相場ってのはな、人の弱さを売り買いするもんだ。」</span></li>
+        <li><span class="f"><img src="img/chen.jpg" alt="陳偉龍のイメージ" loading="lazy"></span><span class="i">12</span><span class="n">陳偉龍</span><span class="r">運ぶ男</span><span class="w">よく笑う。手数料の計算が速い。何でも記録に残す。</span></li>
+        <li><span class="f"><img src="img/madamho.jpg" alt="マダム・ホーのイメージ" loading="lazy"></span><span class="i">13</span><span class="n">マダム・ホー</span><span class="r">両替屋</span><span class="w">「金に色はない。色があるのは人間の方だ。」</span></li>
+        <li><span class="f"><img src="img/kurosawa.jpg" alt="黒沢のイメージ" loading="lazy"></span><span class="i">14</span><span class="n">黒沢<small>58</small></span><span class="r">元刑事の探偵</span><span class="w">口は悪い。原本を大事にして、写しを取らない。</span></li>
+        <li><span class="f"><img src="img/sakamaki.jpg" alt="坂巻のイメージ" loading="lazy"></span><span class="i">15</span><span class="n">坂巻<small>61</small></span><span class="r">箱を売る男</span><span class="w">腰が低い。自分を悪人だと思っていない。</span></li>
+        <li><span class="f"><img src="img/kento.jpg" alt="KENTOのイメージ" loading="lazy"></span><span class="i">16</span><span class="n">KENTO<small>29</small></span><span class="r">煽る男</span><span class="w">信じていない事を、信じている声で言える。</span></li>
+        <li><span class="f"><img src="img/yoshi.jpg" alt="ヨシのイメージ" loading="lazy"></span><span class="i">17</span><span class="n">ヨシ<small>25</small></span><span class="r">集める男</span><span class="w">愛想がいい。兄貴のように振る舞う。泣かない。</span></li>
+        <li><span class="f"><img src="img/haruto.jpg" alt="ハルトのイメージ" loading="lazy"></span><span class="i">18</span><span class="n">ハルト<small>20</small></span><span class="r">大学生</span><span class="w">まじめ。断れない。写真で見るより、幼い。</span></li>
       </ul>
+      <p class="imgnote">裏の人物の顔も、AIで作ったイメージです(実在の人物ではありません)。</p>
     </div>
   </div>
 </section>
