@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zenination.gen-matsuda.co/akuma/">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://zenination.gen-matsuda.co/akuma/">
+<meta property="og:title" content="悪魔のファイナンス｜長編小説・全百二十話">
+<meta property="og:description" content="12月16日(水)10時発売。盟友が死んだ朝、俺の会社の株価は四パーセント上がった。第十五話まで無料。">
+<meta property="og:image" content="https://zenination.gen-matsuda.co/akuma/img/og_date.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>悪魔のファイナンス｜長編小説・全百二十話</title>
 <meta name="description" content="盟友が死んだ朝、俺の会社の株価は四パーセント上がった。資金が尽きるまで、残り百二十日。上場会社の社長が「株を刷って、コインを買いなさい」という一言に負けるまでの長編小説。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,9 +329,43 @@ br.m{display:none}
 /* 通しの絵を撮る時(とても背の高い窓)は、扉を一画面ぶんに固定する */
 @media(min-height:2400px){.hero{height:900px!important;min-height:0}.title{font-size:112px}}
 @media(min-height:2400px) and (max-width:860px){.hero{height:812px!important}.title{font-size:min(15.5vw,72px)}}
+/* 読み方の一行 */
+.gate .how{max-width:760px;font-size:14px;line-height:2.1;color:var(--bone)}
+/* 発売の日の一行 */
+.catch .when{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 18px;min-height:44px;margin-top:22px;padding:8px 18px;border:1px solid var(--gilt2);background:rgba(10,9,8,.62);color:var(--bone);font-size:14px;line-height:1.8;letter-spacing:.1em}
+.catch .when b{font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--bone)}
+.catch .when span{color:var(--gilt)}
+@media(max-width:760px){.catch{bottom:96px}.catch .when{flex-wrap:nowrap;white-space:nowrap;gap:12px;margin-top:14px;padding:6px 14px;font-size:12px;letter-spacing:.04em}.catch .when b{font-size:14.5px;letter-spacing:.02em}.hero .foot .by{letter-spacing:.06em}}
+/* 値段の三つの段 */
+.ways{margin:46px 0 0;max-width:760px;border-top:1px solid var(--gilt3)}
+.ways>div{display:grid;grid-template-columns:15em 1fr;gap:8px 30px;padding:22px 0;border-bottom:1px solid var(--gilt3)}
+.ways dt{font-weight:800;font-size:16px;line-height:1.8;letter-spacing:.06em;color:var(--bone)}
+.ways dt small{display:block;font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--gilt)}
+.ways dd{margin:0;font-size:14.5px;line-height:2;color:var(--bone2);letter-spacing:.04em}
+.ways dd b{display:block;font-family:var(--mono);font-weight:500;font-size:26px;line-height:1.5;color:var(--bone);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ways dd b i{font-style:normal;font-size:13px;margin-left:4px;color:var(--bone2)}
+.ways dd em{display:block;font-style:normal;color:var(--gilt)}
+.ways dd a{display:flex;width:max-content;align-items:center;min-height:44px;color:var(--gilt);border-bottom:1px solid var(--gilt3)}
+.ways dd a i{font-style:normal;margin-left:8px}
+ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-weight:400}
+@media(max-width:760px){.ways>div{grid-template-columns:1fr;gap:2px}}
+/* 今日できる三つ */
+.now{padding:92px 0 84px;border-bottom:1px solid var(--gilt3)}
+.now h2{font-weight:800;font-size:clamp(25px,3.4vw,42px);line-height:1.6;letter-spacing:.06em;margin:20px 0 34px;color:var(--bone)}
+.now ol{list-style:none;margin:0;padding:0;max-width:860px;border-top:1px solid var(--gilt2)}
+.now li{display:grid;grid-template-columns:3.2em 1fr auto;align-items:center;gap:4px 22px;padding:24px 0;border-bottom:1px solid var(--gilt3)}
+.now li>b{font-weight:800;font-size:30px;line-height:1;color:var(--gilt)}
+.now h3{margin:0;font-weight:800;font-size:19px;line-height:1.7;letter-spacing:.06em;color:var(--bone)}
+.now p{margin:4px 0 0;font-size:14px;line-height:2;letter-spacing:.04em;color:var(--bone2)}
+.now .go{display:flex;gap:10px}
+.now .go a{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;min-width:168px;padding:0 18px;border:1px solid var(--gilt2);border-radius:2px;font-weight:800;font-size:14.5px;letter-spacing:.08em;color:var(--bone)}
+.now .go a i{font-style:normal;font-family:var(--mono);font-weight:400}
+.now .go a.m{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.now .go.two a{min-width:108px}
+@media(max-width:760px){.now{padding:60px 0 56px}.now h2{margin:14px 0 24px}.now li{grid-template-columns:2.1em 1fr;gap:4px 10px;padding:20px 0;align-items:start}.now li>b{font-size:23px;padding-top:5px}.now h3{font-size:17px}.now p{font-size:13.5px}.now .go{grid-column:1/-1;margin-top:12px}.now .go a,.now .go.two a{flex:1;min-width:0}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V14PVPLDK9');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{page_path:location.pathname,transport_type:'beacon'});}catch(_){}},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),ok=/^[a-z0-9_-]{1,24}$/i,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=function(k,v){try{localStorage.setItem(k,v)}catch(_){}},s=q.get('utm_source')||'',c=q.get('utm_content')||'';if(!g('akuma.src')&&ok.test(s)){p('akuma.src',s);if(ok.test(c))p('akuma.post',c)}window.AKUMA_FROM={src:g('akuma.src')||(ok.test(s)?s:'lp'),post:g('akuma.post')||(ok.test(c)?c:'lp')}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
 </head>
 <body>
 
@@ -346,12 +388,26 @@ br.m{display:none}
   <div class="catch">
     <h1>盟友が死んだ朝、<br>俺の会社の株価は<br>四パーセント上がった。</h1>
     <p>資金が尽きるまで、残り百二十日。<br>善意を語ってきた社長が、悪魔の金に手を伸ばす。</p>
+    <a class="when" href="#now"><b>12月16日(水)10時発売</b><span>第一話は、今読めます</span></a>
   </div>
   <div class="foot">
-    <div class="by"><strong>松田元to佐藤</strong>共著 ／ 上場企業の経営者とAIの共作</div>
+    <div class="by"><strong>松田元to佐藤</strong>共著 ／ 上場会社の経営者とAIの共作</div>
     <div class="scroll">SCROLL ↓</div>
   </div>
 </header>
+
+<!-- 今日できる三つ -->
+<section class="now" id="now">
+  <div class="wrap">
+    <div class="lab">Today<b>今日できること</b></div>
+    <h2>発売の前に、<br class="m">今日できる三つ。</h2>
+    <ol>
+      <li><b>一</b><div><h3>第一話を、今読む</h3><p>12日から一日三話ずつ開きます。第十五話まで、登録なしで無料。縦書きで読めます。</p></div><div class="go"><a class="m" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_free_click">第一話を開く<i>→</i></a></div></li>
+      <li><b>二</b><div><h3>国民になって、発売を待つ</h3><p>12月16日(水)10時に、全百二十話が無料で開きます。月2,980円。いつでもやめられます。</p></div><div class="go"><a href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になる<i>→</i></a></div></li>
+      <li><b>三</b><div><h3>発売の知らせを受け取る</h3><p>松田元のXかnoteをフォローしておいてください。発売の日に、そこで知らせます。</p></div><div class="go two"><a href="https://x.com/GenCryptian" target="_blank" rel="noopener" data-cv="novel_notify_click">X<i>↗</i></a><a href="https://note.com/gen_matsuda" target="_blank" rel="noopener" data-cv="novel_notify_click">note<i>↗</i></a></div></li>
+    </ol>
+  </div>
+</section>
 
 <!-- 帯 -->
 <section class="obi" aria-label="帯">
@@ -366,7 +422,7 @@ br.m{display:none}
       <p>闇バイトに応じた二十歳の大学生。<br>金に色はないと言い切る両替屋。<br>上場の看板だけを売る男。</p>
       <p>いちばん新しい犯罪の担い手が、<br class="m">一つの上場会社に群がる。</p>
       <p class="k">現代社会の病理を、金の流れで解剖する。</p>
-      <p>上場企業の経営者が、<br class="m">自分の立つ場所から見える闇を書いた。<br>経済犯罪の、最新の見取り図。</p>
+      <p>上場会社の経営者が、<br class="m">自分の立つ場所から見える闇を書いた。<br>経済犯罪の、最新の見取り図。</p>
     </div>
   </div>
 </section>
@@ -382,7 +438,7 @@ br.m{display:none}
       <p>クアラルンプール、午前七時五分。上場会社アマネ・ホールディングスの社長・瀬尾彰は、自分のジムの階段で、十一件の着信を見る。盟友であり、会社の金庫番だった鷲尾恭介が、死んだ。</p>
       <p>鷲尾が一人で預かっていた三億円が、消えている。社員は四百人。銀行は手を引き、監査法人は降りる。会社に残された時間が、目の前で削られていく。</p>
       <p>そこへ、一度も声を荒らげたことのない男が、救いの手を差し出す。</p>
-      <p class="q">「株を刷って、コインを買いなさい。」</p>
+      <p class="q">「株を刷って、コインを買いなさい」</p>
       <p>法には触れない。規則の線の、ぎりぎり内側。断れば四百人が路頭に迷い、受ければ自分が語ってきた善意が嘘になる。</p>
       <p>これは、一人の経営者が、たった一言に負けるまでの百二十日の記録である。</p>
       <div class="two">
@@ -406,8 +462,8 @@ br.m{display:none}
 <!-- 台詞 一 -->
 <section class="say">
   <div class="wrap rv">
-    <blockquote>「善意に値段が<br>つかないのは、<br>誰かが黙って<br>払っているからだ。」</blockquote>
-    <cite>桐生翁(九十一歳)鎌倉の先生</cite>
+    <blockquote>「善意に値段が<br>つかないのは、<br>誰かが黙って<br>払っているからだ」</blockquote>
+    <cite>桐生先生(九十一歳)</cite>
   </div>
 </section>
 
@@ -429,7 +485,7 @@ br.m{display:none}
         <div class="nm">瀬尾彰<small>45</small></div>
         <div class="tx">
           <div class="role">主人公 ／ アマネ・ホールディングス社長</div>
-          <p class="ln">昼は上場会社の社長。夜は、クアラルンプールの古い商店の二階で、ミットを持つ。二十八の冬に、最初の会社を潰している。<b>「善意は高くつく。だから払う。」</b></p>
+          <p class="ln">昼は上場会社の社長。夜は、クアラルンプールの古い商店の二階で、ミットを持つ。二十八の冬に、最初の会社を潰している。<b>「善意は高くつく。だから払う」</b></p>
         </div>
       </article>
 
@@ -437,7 +493,7 @@ br.m{display:none}
         <div class="ph"><img src="img/washio.jpg" alt="鷲尾恭介のイメージ" loading="lazy"></div>
         <span class="no">02</span>
         <div class="nm">鷲尾恭介<small>46</small></div>
-        <div class="tx"><div class="role">盟友 ／ 会社の金庫番</div><p class="ln">数えられるものは、何でも数える男。「人を殴りたくなったら、これを殴れ。」</p></div>
+        <div class="tx"><div class="role">盟友 ／ 会社の金庫番</div><p class="ln">数えられるものは、何でも数える男。「人を殴りたくなったら、これを殴れ」</p></div>
       </article>
 
       <article class="card">
@@ -462,17 +518,17 @@ br.m{display:none}
       </article>
 
       <article class="card">
-        <div class="ph"><img src="img/sensei.jpg" alt="桐生翁のイメージ" loading="lazy"></div>
+        <div class="ph"><img src="img/sensei.jpg" alt="桐生先生のイメージ" loading="lazy"></div>
         <span class="no">06</span>
-        <div class="nm">桐生翁<small>91</small></div>
-        <div class="tx"><div class="role">鎌倉の先生</div><p class="ln">三時に起きて墨を磨る。金の話を一度もしない。「人は事の上で磨かれる。」</p></div>
+        <div class="nm">桐生先生<small>91</small></div>
+        <div class="tx"><div class="role">鎌倉の先生</div><p class="ln">三時に起きて墨をする。金の話は一度もしない。「人は事の上で磨かれる」</p></div>
       </article>
 
       <article class="card">
         <div class="ph"><img src="img/azmi.jpg" alt="アズミのイメージ" loading="lazy"></div>
         <span class="no">07</span>
         <div class="nm">アズミ<small>19</small></div>
-        <div class="tx"><div class="role">瀬尾のジムの若い格闘家</div><p class="ln">帰れと言っても帰らない。嘘が顔に出る。得意は右のストレート。</p></div>
+        <div class="tx"><div class="role">瀬尾のジムの若い格闘家</div><p class="ln">帰れと言っても帰らない。思ったことが、全部顔に出る。ロープは、百回に三回、足が引っかかる。</p></div>
       </article>
 
       <article class="card">
@@ -495,13 +551,13 @@ br.m{display:none}
       <div class="lab">Underworld<b>裏の人物</b></div>
       <h3>表に名前の出ない、九人。</h3>
       <ul>
-        <li><span class="f"><img src="img/hiruta.jpg" alt="蛭田のイメージ" loading="lazy"></span><span class="i">10</span><span class="n">蛭田<small>55</small></span><span class="r">古い極道</span><span class="w">「昔は、殺すなら自分の手でやったもんだ。」</span></li>
-        <li><span class="f"><img src="img/nezu.jpg" alt="根津のイメージ" loading="lazy"></span><span class="i">11</span><span class="n">根津<small>74</small></span><span class="r">老相場師</span><span class="w">「相場ってのはな、人の弱さを売り買いするもんだ。」</span></li>
-        <li><span class="f"><img src="img/chen.jpg" alt="陳偉龍のイメージ" loading="lazy"></span><span class="i">12</span><span class="n">陳偉龍</span><span class="r">運ぶ男</span><span class="w">よく笑う。手数料の計算が速い。何でも記録に残す。</span></li>
-        <li><span class="f"><img src="img/madamho.jpg" alt="マダム・ホーのイメージ" loading="lazy"></span><span class="i">13</span><span class="n">マダム・ホー</span><span class="r">両替屋</span><span class="w">「金に色はない。色があるのは人間の方だ。」</span></li>
+        <li><span class="f"><img src="img/hiruta.jpg" alt="蛭田のイメージ" loading="lazy"></span><span class="i">10</span><span class="n">蛭田<small>55</small></span><span class="r">古い極道</span><span class="w">「昔は、殺すなら自分の手でやったもんだ」</span></li>
+        <li><span class="f"><img src="img/nezu.jpg" alt="根津のイメージ" loading="lazy"></span><span class="i">11</span><span class="n">根津<small>74</small></span><span class="r">老相場師</span><span class="w">「相場ってのはな、人の弱さを売り買いするもんだ」</span></li>
+        <li><span class="f"><img src="img/chen.jpg" alt="陳偉龍のイメージ" loading="lazy"></span><span class="i">12</span><span class="n">陳偉龍</span><span class="r">運ぶ男</span><span class="w">よく笑う。算数が好きだ。「国境というのは、手数料の別名だ」</span></li>
+        <li><span class="f"><img src="img/madamho.jpg" alt="マダム・ホーのイメージ" loading="lazy"></span><span class="i">13</span><span class="n">マダム・ホー</span><span class="r">両替屋</span><span class="w">「金に色はない。色があるのは人間の方だ」</span></li>
         <li><span class="f"><img src="img/kurosawa.jpg" alt="黒沢のイメージ" loading="lazy"></span><span class="i">14</span><span class="n">黒沢<small>58</small></span><span class="r">元刑事の探偵</span><span class="w">口は悪い。原本を大事にして、写しを取らない。</span></li>
         <li><span class="f"><img src="img/sakamaki.jpg" alt="坂巻のイメージ" loading="lazy"></span><span class="i">15</span><span class="n">坂巻<small>61</small></span><span class="r">箱を売る男</span><span class="w">腰が低い。自分を悪人だと思っていない。</span></li>
-        <li><span class="f"><img src="img/kento.jpg" alt="KENTOのイメージ" loading="lazy"></span><span class="i">16</span><span class="n">KENTO<small>29</small></span><span class="r">煽る男</span><span class="w">信じていない事を、信じている声で言える。</span></li>
+        <li><span class="f"><img src="img/kento.jpg" alt="KENTOのイメージ" loading="lazy"></span><span class="i">16</span><span class="n">KENTO<small>29</small></span><span class="r">煽る男</span><span class="w">書いていることを、半分は、自分でも信じている。</span></li>
         <li><span class="f"><img src="img/yoshi.jpg" alt="ヨシのイメージ" loading="lazy"></span><span class="i">17</span><span class="n">ヨシ<small>25</small></span><span class="r">集める男</span><span class="w">愛想がいい。兄貴のように振る舞う。泣かない。</span></li>
         <li><span class="f"><img src="img/haruto.jpg" alt="ハルトのイメージ" loading="lazy"></span><span class="i">18</span><span class="n">ハルト<small>20</small></span><span class="r">大学生</span><span class="w">まじめ。断れない。写真で見るより、幼い。</span></li>
       </ul>
@@ -513,11 +569,11 @@ br.m{display:none}
 <!-- 沙耶 -->
 <section class="saya">
   <div class="g">
-    <div class="pic"><img src="img/jade.jpg" alt="古い翡翠の腕輪のイメージ" loading="lazy"></div>
+    <div class="pic"><img src="img/jade.jpg" alt="古い翡翠のブレスレットのイメージ" loading="lazy"></div>
     <div class="tx rv">
       <div class="lab">Saya<b>沙耶</b></div>
       <h2>何をして<br>食べているのか、<br>誰も知らない。</h2>
-      <p class="p">黒い服。印の付いた物を、何も身に着けない。古い翡翠の腕輪が、一つだけ。仕事を聞かれるたびに、違う答えを返す。</p>
+      <p class="p">黒い服。鞄にも、服にも、靴にも、ロゴが一つもない。古い翡翠のブレスレットが、一つだけ。仕事を聞かれるたびに、違う答えを返す。</p>
       <ol>
         <li><span>一度目</span><b>「人に会う」</b></li>
         <li><span>二度目</span><b>「人のお金を、少しだけ動かすの」</b></li>
@@ -531,7 +587,7 @@ br.m{display:none}
 <!-- 台詞 二 -->
 <section class="say r">
   <div class="wrap rv">
-    <blockquote>「上場廃止も、<br>手続きとしては<br>問題ありません。」</blockquote>
+    <blockquote>「上場廃止も、<br>手続きとしては<br>問題ありません」</blockquote>
     <cite>水城透(三十二歳)取引所の上場部</cite>
   </div>
 </section>
@@ -587,7 +643,7 @@ br.m{display:none}
         <p class="hide">第十八章と第十九章の題は、伏せてあります。</p>
       </div>
     </div>
-    <p class="note rv">日数は、全篇でただ一度だけ増える。</p>
+    <p class="note rv">残りの日数が、増える日がある。</p>
   </div>
 </section>
 
@@ -602,22 +658,22 @@ br.m{display:none}
       <p class="first">盟友が死んだ朝、<br>俺の会社の株価は四パーセント上がった。</p>
       <p>理由は誰にも分からなかった。分かる必要もない。市場はいつも、理由より先に動く。</p>
       <p class="gap">午前七時五分。俺はジムの階段を上がっていた。</p>
-      <p>ジムは、クアラルンプールの古い商店の並びの二階にある。一階は食堂で、夜明け前から鉄板で薄いパンを焼いている。階段には澄ましバターの匂いがいつもたまっていて、その朝も匂いは同じだった。表の通りを、出勤のバイクが音を重ねて抜けていった。</p>
-      <p>踊り場で携帯を出した。夜のあいだは音を切ってある。十年前からそうしている。夜中の電話が良い知らせだったことは、一度もない。</p>
-      <p>画面に、着信が十一件並んでいた。現地の警察が二件。東京の真壁が八件。知らない番号が一件。</p>
-      <p>真壁はうちの財務の責任者で、用のない電話をかけない女だ。八件は、八件分の用があるということだった。</p>
+      <p>ジムは、クアラルンプールの古い商店の二階にある。一階は食堂で、夜明け前から鉄板でロティという薄いパンを焼いている。階段には溶けたバターの匂いがいつもたまっていて、その朝も匂いは同じだった。表の通りを、通勤のバイクが何台も走り抜けていった。</p>
+      <p>踊り場で携帯を出した。夜はミュートにしてある。十年前からそうしている。夜中の電話が良い知らせだったことは、一度もない。</p>
+      <p>画面に、着信が十一件並んでいた。現地の警察が二件。東京の真壁が八件。知らない番号が一件。その一件だけが、二時前だった。</p>
+      <p>真壁はうちの財務の責任者で、用のない電話をかけない女だ。八件なら、八件分の用がある。</p>
       <p>留守電は一つだけ残っていた。</p>
       <p class="d">「社長、鷲尾さんのことはお聞きになりましたか。それと、株価が――」</p>
       <p>録音はそこで切れていた。</p>
       <p>鷲尾さんのこと、と真壁は言った。鷲尾さんが、とは言わなかった。</p>
       <p>俺はジムの鍵を回した。</p>
       <p class="gap">シャッターを上げ、明かりをつけた。</p>
-      <p>蛍光灯が端から順に点いていく。リングが一つ。ミットの棚。壁の鏡には、きのうの誰かの汗の跡が残っている。サンドバッグが五本、黙って吊るされていた。</p>
-      <p>いちばん奥の一本は、鷲尾がよこした物だ。</p>
-      <p>六年前、このジムを開けた日のことだ。雨季だった。鷲尾は四十キロの革の袋を自分で担いで、この階段を上がってきた。エレベーターはない。背広の肩が、袋の形にぬれていた。</p>
+      <p>蛍光灯が端から順に点いていく。リングが一つ。ミットの棚。壁の鏡には、昨日の誰かの汗の跡が残っている。サンドバッグが五本、黙って吊るされていた。</p>
+      <p>一番奥の一本は、鷲尾がよこした物だ。</p>
+      <p>六年前、このジムを開業した日のことだ。雨季だった。鷲尾は四十キロの革のサンドバッグを自分で担いで、この階段を上がってきた。エレベーターはない。スーツの肩が、サンドバッグの形を残し、濡れていた。</p>
       <p class="d">「人を殴りたくなったら、これを殴れ」</p>
-      <p>鷲尾はそう言って、床に袋を下ろした。それから十分ほど、疲弊して口がきけなかった。証券会社にいたころから、体を使うことだけは何をやらせても駄目な男だった。</p>
-      <p>袋を吊るす金具は俺が打った。鷲尾は下で脚立を押さえながら、天井のはりの本数を数えていた。数えられるものは何でも数える男だった。</p>
+      <p>鷲尾はそう言って、床にサンドバッグを下ろした。それから十分ほど、息が上がって口がきけなかった。証券会社にいた頃から、体を使うことだけは何をやらせても駄目な男だった。</p>
+      <p>サンドバッグを吊るす金具は俺が打った。鷲尾は下で脚立を押さえながら、天井の梁の本数を数えていた。数えられるものは何でも数える男だった。</p>
       <p>六年前の話は、それだけだ。</p>
       <p class="to">(中略・第一話の終わりの二行)</p>
       <p class="cut">誰かが、鷲尾の死を知っていた。俺より先に。</p>
@@ -633,12 +689,20 @@ br.m{display:none}
   <div class="wrap rv">
     <div class="lab">Read<b>続きを読む</b></div>
     <h2>第二話で、残りは<br>九十一日になる。</h2>
-    <p class="p">『悪魔のファイナンス』は、全百二十話の長編小説です。善意立国の国民なら、第一話から最終話まで、全部無料で読めます。</p>
+    <p class="p">『悪魔のファイナンス』は、全百二十話。12月16日(水)の10時に、最終話までが一度に開きます。国民になると、第一話から最終話まで、会費の中で全部読めます。</p>
     <div class="btns">
       <a class="btn main" id="cv" href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になって、全話を読む<i>→</i></a>
+      <a class="btn sub" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click">第十五話まで、無料で読む<i>→</i></a>
+      <a class="btn sub" href="https://note.com/gen_matsuda" target="_blank" rel="noopener" data-cv="novel_notify_click">発売の知らせを受け取る<i>→</i></a>
       <a class="btn sub" href="#read">第一話を、もう一度<i>↑</i></a>
     </div>
-    <p class="fine">月2,980円。いつでもやめられます。</p>
+    <p class="fine">月2,980円。いつでもやめられます。<br>第十六話から先が開くのは、12月16日(水)10時からです。</p>
+    <dl class="ways" id="price">
+      <div class="best"><dt>国民になって読む<small>一番お得</small></dt><dd><b>月2,980<i>円</i></b>全百二十話と、縦書きのPDF。この先の作品も全部。</dd></div>
+      <div><dt>この一冊を買う</dt><dd><b>5,800<i>円</i></b>全百二十話と、縦書きのPDF。買い切り。<em>最初の1,000冊は「初版」。一冊ずつ違う番号(No.0001〜1000)が、PDFの扉に入ります。</em><em>12月16日(水)10時から、この頁で買えます。</em></dd></div>
+      <div><dt>本怖の会員の方</dt><dd><b>2,900<i>円</i></b>同じ一冊が半額。本怖は、松田元のnoteの会員制の部屋です。<em>12月16日(水)10時から、この頁で買えます。</em></dd></div>
+    </dl>
+    <p class="fine how">お支払いはnoteの頁で。読むのは、noteの画面ではなく、縦書きの頁と縦書きのPDFです。スマホでもパソコンでも開けます。</p>
   </div>
 </section>
 
@@ -647,19 +711,22 @@ br.m{display:none}
   <div class="wrap g">
     <dl>
       <dt>書名</dt><dd>悪魔のファイナンス</dd>
-      <dt>著者</dt><dd>松田元to佐藤(上場企業の経営者とAIの共作)</dd>
+      <dt>著者</dt><dd>松田元to佐藤(上場会社の経営者とAIの共作)</dd>
       <dt>構成</dt><dd>全三部・二十章・百二十話</dd>
-      <dt>掲載</dt><dd>善意立国(国民は全百二十話を無料で読めます)</dd>
+      <dt>掲載</dt><dd>善意立国(国民は全話無料)・note</dd>
     </dl>
     <div class="sm">
       <p>この物語はフィクションです。登場する人物・会社・団体は、すべて架空のものです。特定の株式や暗号資産の売買を勧めるものではありません。</p>
-      <p>人物と腕輪の写真は、イメージです(AIで作った絵で、実在の人物ではありません)。</p>
+      <p>人物とブレスレットの写真は、イメージです(AIで作った絵で、実在の人物ではありません)。</p>
       <p>扉の絵: フランス・フロリス『反逆天使の墜落』1554年、アントワープ王立美術館蔵(パブリックドメイン・Wikimedia Commons より)。</p>
     </div>
   </div>
 </footer>
 
 <script>
+(function(){
+  [].forEach.call(document.querySelectorAll('a[href^="https://akuma.gen-matsuda.co"]'),function(a){a.href+='&src='+encodeURIComponent(AKUMA_FROM.src)+'&post='+encodeURIComponent(AKUMA_FROM.post)});
+})();
 (function(){
   // 残り日数=頁を下るほど減る。扉で120、戸口で1。
   var d=document.getElementById('days'),b=document.getElementById('bar'),g=document.getElementById('gate');
