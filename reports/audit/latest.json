@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-07",
+  "day": "2026-12-14",
   "base": "https://genmatsuda-code.github.io/zenination/",
   "site": {
     "sitemap": 200,
@@ -319,7 +319,7 @@
   ],
   "lighthouse": {
     "index": {
-      "performance": 100,
+      "performance": 97,
       "accessibility": 92,
       "best-practices": 96,
       "seo": 100
@@ -331,7 +331,7 @@
       "seo": 100
     },
     "oni": {
-      "performance": 97,
+      "performance": 84,
       "accessibility": 95,
       "best-practices": 96,
       "seo": 100
@@ -339,7 +339,6 @@
   },
   "total": 12,
   "worse": [
-    "kokumin.html: meta description の長さ 167 字(50〜160 が目安)",
-    "oni.html: meta description の長さ 189 字(50〜160 が目安)"
+    "oni の performance 97→84"
   ]
 }
