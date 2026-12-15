@@ -94,6 +94,9 @@
   .ticket .lead1{margin-top:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
   .ticket .lead1-t{font-family:var(--heavy);font-weight:700;color:#fff;font-size:clamp(22px,5.6vw,34px);line-height:1.35;letter-spacing:.02em}
   .ticket .lead1-s{margin:10px 0 14px;color:var(--w2,#cfcfcf);font-size:14px;line-height:1.7}
+  .ticket .nv{margin-top:16px;padding:12px 14px;border-left:3px solid var(--blood);background:rgba(200,16,46,.08);font-size:14px;line-height:1.75;color:#e6e6e6}
+  .ticket .nv p{margin:0} .ticket .nv b{color:#fff;font-size:16px}
+  .ticket .nv-l a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px} .ticket .nv-l a[hidden]{display:none}
   .ticket .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
   .cta{display:inline-flex;align-items:center;gap:14px;background:var(--blood);color:#fff;font-family:var(--heavy);font-weight:700;font-size:15px;letter-spacing:.08em;padding:14px 20px;border:1px solid var(--blood);transition:background .15s var(--op),transform .1s var(--op)}
   .cta:hover{background:var(--blood2);text-decoration:none} .cta:active{transform:translateY(1px)}
@@ -244,6 +247,12 @@
       <p class="lead1-t">上場企業の社長が、<br>2021年から毎朝自分で書く部屋。</p>
       <p class="lead1-s">相場の見立て、会社の外に出せる範囲の話、負けた取引も。会員が返信すれば、本人が返します。</p>
       <a class="cta" href="https://note.com/gen_matsuda/membership">本怖に入る <span class="p">¥2,980 / MONTH</span></a>
+      <!-- 2026-12-15: 小説の半額の段(足すだけ・前の段は一つも消していない)。12/16 10:00を過ぎると、字と「今月の合言葉」の行が自分で替わる -->
+      <div class="nv" id="novel">
+        <p><b>会員の方は、小説が半額。</b><br>松田元の長編小説『悪魔のファイナンス』が、5,800円のところ2,900円。<span id="nvWhen" style="white-space:nowrap">12月16日(水)10時から。</span></p>
+        <p class="nv-l"><a href="https://akuma.gen-matsuda.co/read?ep=1&amp;utm_source=honkowa&amp;utm_medium=lp&amp;utm_campaign=akuma&amp;utm_content=hlp">第1話を、無料で読む →</a><a id="nvKey" hidden href="https://note.com/gen_matsuda/n/n1c56468ff37f">会員の方は、今月の合言葉へ →</a></p>
+      </div>
+      <script>if(Date.now()>=Date.parse('2026-12-16T10:00:00+09:00')){document.getElementById('nvWhen').textContent='発売中です。';document.getElementById('nvKey').hidden=false;}</script>
     </div>
     <div class="cap">書くほど、<b>燃える。</b></div>
     <div class="big"><span class="n tab" id="perPost">1,608</span><span class="u">WWB / POST</span><span class="up">× 2.0 ── THANKS Mapの一件(<b id="unitNow">804</b>)の二倍</span></div>
