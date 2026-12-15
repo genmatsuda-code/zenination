@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 html{scrollbar-width:thin;scrollbar-color:#3a352b var(--ink)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a352b}
 a:focus-visible,.page:focus-visible{outline:1px solid var(--gilt);outline-offset:4px}
-/* 余分な一手間=銀塩の粒。頁の全面に一枚 */
+/* 余分な一手間=銀塩の粒。ページの全面に一枚 */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:var(--gilt);text-transform:uppercase;font-weight:400}
@@ -44,7 +44,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gilt2) 18%,var(--gilt2) 82%,transparent)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
-/* ── 残り日数の帯(頁でただ一つの動き) ── */
+/* ── 残り日数の帯(ページでただ一つの動き) ── */
 .clock{position:fixed;left:0;right:0;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;height:40px;padding:0 22px;background:rgba(10,9,8,.9);border-bottom:1px solid var(--gilt3);backdrop-filter:blur(6px);pointer-events:none}
 .clock .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:var(--bone2)}
 .clock .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.18em;color:var(--bone)}
@@ -73,7 +73,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .hero .foot .by strong{font-weight:600;color:var(--bone);font-size:15px;margin-right:.9em;letter-spacing:.3em}
 .hero .foot .scroll{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--gilt)}
 
-/* ── 帯(本の帯=頁でただ一枚の金の紙) ── */
+/* ── 帯(本の帯=ページでただ一枚の金の紙) ── */
 .obi{position:relative;background:linear-gradient(98deg,#a48b54 0%,#bfa66c 34%,#b39a62 58%,#9d8650 100%);color:#12100b;border-top:1px solid #d9c690;border-bottom:1px solid #6e5c31;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 34px 60px -34px #000;z-index:1}
 .obi::before,.obi::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(18,16,11,.5)}
 .obi::before{top:7px}.obi::after{bottom:7px}
@@ -164,7 +164,7 @@ br.m{display:none}
 @media(hover:hover){.under li:hover{background:var(--ink2);padding-left:14px}.under li:hover .f img{filter:grayscale(1) contrast(1.12) brightness(1);transform:scale(1.06)}}
 .under .imgnote{margin-top:14px}
 
-/* ── 沙耶(頁で色を持つのは、絵と翡翠だけ) ── */
+/* ── 沙耶(ページで色を持つのは、絵と翡翠だけ) ── */
 .saya{position:relative;background:#000;border-top:1px solid var(--gilt3);border-bottom:1px solid var(--gilt3);overflow:hidden}
 .saya .g{display:grid;grid-template-columns:1fr 1fr;min-height:760px}
 .saya .pic{position:relative;overflow:hidden}
@@ -535,7 +535,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
         <div class="ph"><img src="img/akiba.jpg" alt="秋庭慎一のイメージ" loading="lazy"></div>
         <span class="no">08</span>
         <div class="nm">秋庭慎一<small>54</small></div>
-        <div class="tx"><div class="role">証券取引等監視委員会の調査官</div><p class="ln">急がない。相手に喋らせる。酒は飲むが、酔わない。</p></div>
+        <div class="tx"><div class="role">証券取引等監視委員会の調査官</div><p class="ln">急がない。相手にしゃべらせる。酒は飲むが、酔わない。</p></div>
       </article>
 
       <article class="card">
@@ -651,7 +651,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 <section class="read" id="read">
   <div class="wrap">
     <div class="lab">Episode 001<b>試し読み</b></div>
-    <h2>第一話の、はじめの頁。</h2>
+    <h2>第一話の、<br class="m">はじめのページ。</h2>
     <div class="page" id="page" tabindex="0" aria-label="第一話の冒頭(縦書き・横に送って読む)">
       <h4>第一章　残り百二十日</h4>
       <h5>一</h5>
@@ -699,10 +699,10 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
     <p class="fine">月2,980円。いつでもやめられます。<br>第十六話から先が開くのは、12月16日(水)10時からです。</p>
     <dl class="ways" id="price">
       <div class="best"><dt>国民になって読む<small>一番お得</small></dt><dd><b>月2,980<i>円</i></b>全百二十話と、縦書きのPDF。この先の作品も全部。</dd></div>
-      <div><dt>この一冊を買う</dt><dd><b>5,800<i>円</i></b>全百二十話と、縦書きのPDF。買い切り。<em>最初の1,000冊は「初版」。一冊ずつ違う番号(No.0001〜1000)が、PDFの扉に入ります。</em><em>12月16日(水)10時から、この頁で買えます。</em></dd></div>
-      <div><dt>本怖の会員の方</dt><dd><b>2,900<i>円</i></b>同じ一冊が半額。本怖は、松田元のnoteの会員制の部屋です。<em>12月16日(水)10時から、この頁で買えます。</em></dd></div>
+      <div><dt>この一冊を買う</dt><dd><b>5,800<i>円</i></b>全百二十話と、縦書きのPDF。買い切り。<em>最初の1,000冊は「初版」。一冊ずつ違う番号(No.0001〜1000)が、PDFの扉に入ります。</em><em>12月16日(水)10時から、このページで買えます。</em></dd></div>
+      <div><dt>本怖の会員の方</dt><dd><b>2,900<i>円</i></b>同じ一冊が半額。本怖は、松田元のnoteの会員制の部屋です。<em>12月16日(水)10時から、このページで買えます。</em></dd></div>
     </dl>
-    <p class="fine how">お支払いはnoteの頁で。読むのは、noteの画面ではなく、縦書きの頁と縦書きのPDFです。スマホでもパソコンでも開けます。</p>
+    <p class="fine how">お支払いはnoteのページで。読むのは、noteの画面ではなく、縦書きのページと縦書きのPDFです。スマホでもパソコンでも開けます。</p>
   </div>
 </section>
 
@@ -728,7 +728,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
   [].forEach.call(document.querySelectorAll('a[href^="https://akuma.gen-matsuda.co"]'),function(a){a.href+='&src='+encodeURIComponent(AKUMA_FROM.src)+'&post='+encodeURIComponent(AKUMA_FROM.post)});
 })();
 (function(){
-  // 残り日数=頁を下るほど減る。扉で120、戸口で1。
+  // 残り日数=ページを下るほど減る。扉で120、戸口で1。
   var d=document.getElementById('days'),b=document.getElementById('bar'),g=document.getElementById('gate');
   function tick(){
     var end=g.getBoundingClientRect().top+window.scrollY-window.innerHeight*0.45;
@@ -746,7 +746,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
     els.forEach(function(e){io.observe(e)});
     setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
   }else{els.forEach(function(e){e.classList.add('on')})}
-  // 試し読みの縦書き=縦の車輪で横へ送る(端に着いたら頁の送りに戻す)
+  // 試し読みの縦書き=縦の車輪で横へ送る(端に着いたらページの送りに戻す)
   var pg=document.getElementById('page');
   pg.addEventListener('wheel',function(e){
     if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
