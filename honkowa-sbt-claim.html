@@ -141,6 +141,9 @@
     <p class="d">noteのメンバーシップ「本当にあった怖い話」の<b>会員番号</b>を入れます(noteのメンバーシップのページで確かめられます)。初めての方は「受け取りの一行を作る」を押してください。もう運営から引換券が出ている方は「引換券を探す」で3へ進めます。</p>
     <label for="num">会員番号(数字だけ)</label>
     <input id="num" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="例: 55">
+    <label for="inv" style="margin-top:12px">招いてくれた人の会員番号(任意・いなければ空のまま)</label>
+    <input id="inv" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="例: 12">
+    <p class="small" style="margin-top:6px">会員の方に招かれて入った方は、その方の会員番号を数字だけで入れて、「受け取りの一行を作る」を押してください。もう帯をお持ちの方も、ここに番号を入れて一行を作り直し、掲示板に貼れば記録に残ります。番号は一行の中に暗号化して入り、他の会員の方には見えません。招いた方は、招かれた方が月末を一度越えた時に一人と数えられ、人数に応じて(1人=銅・3人=銀・10人=金)「招いた人の記録」の段が付きます。紹介料などのお金のお礼はありません。数えるのは、直接招いた人だけです。</p>
     <div class="msg" id="m2" role="status" aria-live="polite"></div>
     <div class="row"><button id="find" type="button" class="primary">引換券を探す</button><button id="make" type="button">受け取りの一行を作る</button></div>
     <div class="box" id="mine"><div class="small">この番号の帯(ブロックチェーンの記録)</div><dl class="kv" style="margin-top:8px"><dt>帯</dt><dd id="mBelt"></dd><dt>節目</dt><dd id="mStars"></dd><dt>確かめた月</dt><dd id="mMonth"></dd><dt>ウォレット</dt><dd id="mHolder"></dd></dl></div>
@@ -296,6 +299,7 @@
   if (window.ethereum && window.ethereum.on) window.ethereum.on('accountsChanged', function (a) { account = a && a[0] ? E.getAddress(a[0]) : null; $('who').textContent = account || 'まだ'; resetVoucher(); });
 
   function numVal() { var n = String($('num').value).normalize('NFKC').trim(); return /^[1-9][0-9]{0,8}$/.test(n) ? Number(n) : null; }
+  function invVal() { var n = String($('inv').value).normalize('NFKC').trim(); if (!n) return 0; return /^[1-9][0-9]{0,8}$/.test(n) ? Number(n) : null; }
   async function voucherId(n, to) {
     var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('honkowa-v1|' + n + '|' + to.toLowerCase()));
     return Array.from(new Uint8Array(d)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
@@ -369,15 +373,33 @@
     all.set(ephRaw, 0); all.set(iv, ephRaw.length); all.set(ct, ephRaw.length + iv.length);
     return b64u(all);
   }
+  // 招いてくれた人の番号の封(帯の封と同じ公開鍵・info だけ分ける=取り違えたら開かない)
+  async function sealInvite(n, m) {
+    var subtle = window.crypto.subtle;
+    var pub = await subtle.importKey('raw', unb64u(SEAL_PUB), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    var eph = await subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    var bits = await subtle.deriveBits({ name: 'ECDH', public: pub }, eph.privateKey, 256);
+    var hk = await subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    var key = await subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: new TextEncoder().encode('honkowa-invite-v1') }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    var iv = window.crypto.getRandomValues(new Uint8Array(12));
+    var ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode('invite|' + n + '|' + m)));
+    var ephRaw = new Uint8Array(await subtle.exportKey('raw', eph.publicKey));
+    var all = new Uint8Array(ephRaw.length + iv.length + ct.length);
+    all.set(ephRaw, 0); all.set(iv, ephRaw.length); all.set(ct, ephRaw.length + iv.length);
+    return b64u(all);
+  }
   $('make').addEventListener('click', async function () {
     var btn = $('make'), m = $('m2');
     btn.disabled = true; btn.textContent = '作っています…';
     try {
       var n = numVal();
       if (!n) { say(m, '会員番号は1以上の数字だけで入れてください。', 'err'); return; }
+      var inv = invVal();
+      if (inv === null) { say(m, '招いてくれた人の会員番号は、1以上の数字だけで入れてください(いなければ空のまま)。', 'err'); return; }
+      if (inv && inv === n) { say(m, '招いてくれた人の番号に、ご自分の番号は入れられません(いなければ空のまま)。', 'err'); return; }
       if (!account && !(await connect(true))) { say(m, '先に1でウォレットをつないでください。一行には、受け取るウォレットのアドレスが暗号化して入ります。', 'err'); return; }
       if (!window.crypto || !window.crypto.subtle) { say(m, 'この画面では暗号化ができません。SafariかChromeで開き直してください。', 'err'); return; }
-      $('line').textContent = '帯 ' + (await seal(n, account));
+      $('line').textContent = '帯 ' + (await seal(n, account)) + (inv ? ' 招 ' + (await sealInvite(n, inv)) : '');
       $('req').className = 'box on';
       say(m, '一行が出来ました。写して、本怖の掲示板の「捕虜の日報第一号」の返信欄に貼ってください(番号もアドレスも、他の方には見えません)。', 'ok');
     } catch (e) {
