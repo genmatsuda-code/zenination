@@ -363,9 +363,46 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 .now .go a.m{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 .now .go.two a{min-width:108px}
 @media(max-width:760px){.now{padding:60px 0 56px}.now h2{margin:14px 0 24px}.now li{grid-template-columns:2.1em 1fr;gap:4px 10px;padding:20px 0;align-items:start}.now li>b{font-size:23px;padding-top:5px}.now h3{font-size:17px}.now p{font-size:13.5px}.now .go{grid-column:1/-1;margin-top:12px}.now .go a,.now .go.two a{flex:1;min-width:0}}
+/* 一画面目の二つのボタン(2026-12-16) */
+.catch .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.catch .btn{min-height:58px;font-size:16px;letter-spacing:.08em;padding:0 22px;gap:18px}
+.catch .btn.sub{background:rgba(10,9,8,.72);border-color:var(--gilt)}
+.catch .buyfact{margin-top:14px;font-size:14px;line-height:1.9;letter-spacing:.04em;color:var(--bone)}
+.catch .buyfact b{font-weight:800;color:var(--gilt);margin-right:.9em;letter-spacing:.1em}
+.catch .mem{margin-top:2px;font-size:13px;line-height:1.9;letter-spacing:.04em;color:var(--bone2)}
+.catch .mem a{display:inline-flex;align-items:center;min-height:44px;margin-left:1em;color:var(--gilt);border-bottom:1px solid transparent}
+.catch .mem a i,.ways dd a i{font-style:normal;margin-left:6px}
+.catch .mem span,.catch .buyfact span{display:inline-block}
+.ways dd a.solid{justify-content:space-between;gap:24px;min-height:54px;margin-top:12px;padding:0 20px;background:var(--bone);color:var(--ink);font-weight:800;border:0;border-radius:2px}
+.gate .how a{color:var(--gilt);text-decoration:underline;text-underline-offset:4px}
+.ways{scroll-margin-top:64px}
+@media(max-width:860px){.obi .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.obi .cp,.obi .bd{padding-left:20px;padding-right:20px}.catch .btn{font-size:14px;padding:0 14px}}
+.dock{display:none}
+@media(max-width:860px){
+  .hero{height:max(100svh,906px)}
+  .title{top:64px;transform:none;font-size:min(13.4vw,52px)}
+  .catch{top:404px;bottom:auto;right:28px;max-width:none}
+  .catch h1{font-size:min(6.4vw,25px);line-height:1.55}
+  .catch p{margin-top:8px;font-size:13px;line-height:1.85;letter-spacing:.06em}
+  .catch .cta{gap:9px;margin-top:14px}
+  .catch .btn{min-height:52px;font-size:15.5px;letter-spacing:.06em;padding:0 18px}
+  .catch .buyfact{margin-top:10px;font-size:12.5px;line-height:1.75;letter-spacing:.02em}
+  .catch .mem{margin-top:6px;font-size:12px;line-height:1.75;letter-spacing:.02em}
+  .catch .mem a{display:flex;width:max-content;margin-left:0}
+  .hero .foot{bottom:30px;left:28px;right:28px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0a0908;border-top:1px solid var(--gilt2);transform:translateY(110%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .dock.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+  .dock a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--gilt2);border-radius:2px;font-weight:800;font-size:14px;letter-spacing:.03em;color:var(--bone)}
+  .dock a.m{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+}
+@media(max-width:860px){.ways dd a.solid{width:100%}}
+/* 背の低いスマホ: 二つ目のボタンまで一画面に */
+@media(max-width:860px) and (max-height:740px){.hero{height:846px}.title{font-size:min(11.4vw,44px)}.catch{top:344px}}
+@media(min-height:2400px) and (max-width:860px){.hero{height:906px!important}.title{font-size:min(13.4vw,52px)}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),ok=/^[a-z0-9_-]{1,24}$/i,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=function(k,v){try{localStorage.setItem(k,v)}catch(_){}},s=q.get('utm_source')||'',c=q.get('utm_content')||'';if(!g('akuma.src')&&ok.test(s)){p('akuma.src',s);if(ok.test(c))p('akuma.post',c)}window.AKUMA_FROM={src:g('akuma.src')||(ok.test(s)?s:'lp'),post:g('akuma.post')||(ok.test(c)?c:'lp')}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),ok=/^[a-z0-9_-]{1,24}$/i,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=function(k,v){try{localStorage.setItem(k,v)}catch(_){}},s=q.get('utm_source')||'',c=q.get('utm_content')||'';if(!g('akuma.src')&&ok.test(s)){p('akuma.src',s);if(ok.test(c))p('akuma.post',c)}window.AKUMA_FROM={src:g('akuma.src')||(ok.test(s)?s:'lp'),post:g('akuma.post')||(ok.test(c)?c:'lp')}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});if(a.getAttribute('data-pl'))gtag('event','purchase_cta_click',{placement:a.getAttribute('data-pl'),episode_no:0,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
 </head>
 <body>
 
@@ -388,7 +425,12 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
   <div class="catch">
     <h1>盟友が死んだ朝、<br>俺の会社の株価は<br>四パーセント上がった。</h1>
     <p>資金が尽きるまで、残り百二十日。<br>善意を語ってきた社長が、悪魔の金に手を伸ばす。</p>
-    <a class="when" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click"><b>発売中</b><span>第十五話まで、無料で読む →</span></a>
+    <div class="cta" id="heroCta">
+      <a class="btn main" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click">第1話から第15話まで無料で読む<i>→</i></a>
+      <a class="btn sub" href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click" data-pl="lp_hero">全120話を購入する｜5,800円<i>→</i></a>
+    </div>
+    <p class="buyfact"><b>発売中</b>買い切り・縦書きのPDF付き。<span>カードで払えて、すぐに読めます。</span></p>
+    <p class="mem">本怖の会員は2,900円。<span>善意立国の国民は追加料金なし。</span><a href="#price">会員特典について<i>→</i></a></p>
   </div>
   <div class="foot">
     <div class="by"><strong>松田元to佐藤</strong>共著</div>
@@ -402,9 +444,9 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
   <div class="lab">Today<b>今日できること</b></div>
   <h2>発売しました。<br class="m">今日できる三つ。</h2>
   <ol>
-    <li><b>一</b><div><h3>第一話を、今読む</h3><p>第十五話まで、登録なしで無料。縦書きで読めます。</p></div><div class="go"><a class="m" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_free_click">第一話を開く<i>→</i></a></div></li>
-    <li><b>二</b><div><h3>国民になって、全話を読む</h3><p>全百二十話が、会費の中で最終話まで開きます。月2,980円。いつでもやめられます。</p></div><div class="go"><a href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になる<i>→</i></a></div></li>
-    <li><b>三</b><div><h3>この一冊を買う</h3><p>全百二十話と、縦書きのPDF。5,800円の買い切り。最初の1,000冊は、番号の入る「初版」です。</p></div><div class="go"><a href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click">買うページへ<i>→</i></a></div></li>
+    <li><b>一</b><div><h3>無料で読む</h3><p>第1話から第15話まで、登録なしで無料。縦書きで読めます。</p></div><div class="go"><a class="m" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_free_click">第1話を開く<i>→</i></a></div></li>
+    <li><b>二</b><div><h3>この一冊を買う</h3><p>5,800円の買い切り。全120話と、縦書きのPDF。カードでお支払い後、すぐに続きが読めます。最初の1,000冊は、番号の入る「初版」です。</p></div><div class="go"><a href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click" data-pl="lp_today">5,800円で買う<i>→</i></a></div></li>
+    <li><b>三</b><div><h3>国民になって、全話を読む</h3><p>善意立国の国民は、月2,980円の会費の中で、全120話を最終話まで読めます。いつでもやめられます。</p></div><div class="go"><a href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になる<i>→</i></a></div></li>
   </ol>
 </div>
 </section>
@@ -689,21 +731,25 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
   <div class="wrap rv">
     <div class="lab">Read<b>続きを読む</b></div>
     <h2>第二話で、残りは<br>九十一日になる。</h2>
-    <p class="p">『悪魔のファイナンス』は、全百二十話。最終話まで、書き上がっています。国民になると、第一話から最終話まで、会費の中で全部読めます。</p>
+    <p class="p">『悪魔のファイナンス』は、全百二十話。最終話まで、書き上がっています。買ったその場で、第十六話から最終話までが開きます。</p>
     <div class="btns">
-      <a class="btn main" id="cv" href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になって、全話を読む<i>→</i></a>
-      <a class="btn sub" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click">第十五話まで、無料で読む<i>→</i></a>
+      <a class="btn main" id="cv" href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click" data-pl="lp_gate">全120話を購入する｜5,800円<i>→</i></a>
+      <a class="btn sub" href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click">第1話から無料で読む<i>→</i></a>
+      <a class="btn sub" href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になって、全話を読む<i>→</i></a>
       <a class="btn sub" href="#read">第一話を、もう一度<i>↑</i></a>
     </div>
-    <p class="fine">月2,980円。いつでもやめられます。</p>
+    <p class="fine">お支払いはカードで。買い切りです。国民は月2,980円で、いつでもやめられます。</p>
     <dl class="ways" id="price">
-      <div class="best"><dt>国民になって読む<small>一番お得</small></dt><dd><b>月2,980<i>円</i></b>全百二十話と、縦書きのPDF。この先の作品も全部。</dd></div>
-      <div><dt>この一冊を買う</dt><dd><b>5,800<i>円</i></b>全百二十話と、縦書きのPDF。買い切り。<em>最初の1,000冊は「初版」。一冊ずつ違う番号(No.0001〜1000)が、PDFの扉に入ります。</em><a href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click">買うページへ<i>→</i></a></dd></div>
-      <div><dt>本怖の会員の方</dt><dd><b>2,900<i>円</i></b>同じ一冊が半額。本怖は、松田元のnoteの会員制の部屋です。<a href="https://akuma.gen-matsuda.co/read?ep=16&amp;half=1" data-cv="novel_half_click">半額のページへ<i>→</i></a><a href="https://zenination.gen-matsuda.co/honkowa.html?src=akuma_lp" data-cv="novel_honkowa_click">まだの方は、本怖を見る(月2,980円)<i>→</i></a></dd></div>
+      <div class="best"><dt>この一冊を買う<small>買い切り</small></dt><dd><b>5,800<i>円</i></b>全120話と、縦書きのPDF。<em>最初の1,000冊は「初版」。一冊ずつ違う番号(No.0001〜1000)が、PDFの扉に入ります。</em><a class="solid" href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click" data-pl="lp_price">5,800円で購入する<i>→</i></a></dd></div>
+      <div><dt>本怖の会員の方<small>会員価格</small></dt><dd><b>2,900<i>円</i></b>同じ一冊が半額。本怖は、松田元のnoteの会員制の部屋です。会費は月2,980円で、本の代金は別です。<a href="https://akuma.gen-matsuda.co/read?ep=16&amp;half=1" data-cv="novel_half_click" data-pl="lp_price_half">半額のページへ<i>→</i></a><a href="https://zenination.gen-matsuda.co/honkowa.html?src=akuma_lp" data-cv="novel_honkowa_click">まだの方は、本怖を見る<i>→</i></a></dd></div>
+      <div><dt>国民になって読む<small>会費の中で全話</small></dt><dd><b>月2,980<i>円</i></b>善意立国の国民は、追加料金なしで全120話と縦書きのPDF。この先の作品も全部。<a href="https://zenination.gen-matsuda.co/hyaku.html" data-cv="novel_join_click">国民になる<i>→</i></a></dd></div>
     </dl>
-    <p class="fine how">お支払いはnoteのページで。読むのは、noteの画面ではなく、縦書きのページと縦書きのPDFです。スマホでもパソコンでも開けます。<br>Kindle版は、近日発売です。</p>
+    <p class="fine how">本書は、クレジットカード(Stripe)で購入できます。<a href="https://note.com/gen_matsuda/n/ne6ccf06fae95" data-cv="note_purchase_click">noteでも購入できます。</a>読むのは、縦書きのページと縦書きのPDF。スマホでもパソコンでも開けます。<br>本怖と善意立国は、noteの月額の会員です。入った月の分と、翌月1日に次の月の分の会費がかかります。<br><a href="https://akuma.gen-matsuda.co/legal">特定商取引法に基づく表示</a></p>
   </div>
 </section>
+
+<!-- スマホだけ: 一画面目のボタンを過ぎたら出る二つのボタン -->
+<div class="dock" id="dock" aria-hidden="true"><a href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click" tabindex="-1">第1話を無料で読む</a><a class="m" href="https://akuma.gen-matsuda.co/read?ep=16" data-cv="novel_book_click" data-pl="lp_dock" tabindex="-1">5,800円で購入</a></div>
 
 <!-- 奥付 -->
 <footer class="colo">
@@ -712,7 +758,8 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
       <dt>書名</dt><dd>悪魔のファイナンス</dd>
       <dt>著者</dt><dd>松田元to佐藤(上場会社の経営者とAIの共作)</dd>
       <dt>構成</dt><dd>全三部・二十章・百二十話</dd>
-      <dt>掲載</dt><dd>善意立国(国民は全話無料)・note</dd>
+      <dt>掲載</dt><dd>善意立国(国民は追加料金なしで全話)・note</dd>
+      <dt>電子書籍</dt><dd>Kindle版は、近日発売です</dd>
     </dl>
     <div class="sm">
       <p>この物語はフィクションです。登場する人物・会社・団体は、すべて架空のものです。特定の株式や暗号資産の売買を勧めるものではありません。</p>
@@ -724,7 +771,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 
 <script>
 (function(){
-  [].forEach.call(document.querySelectorAll('a[href^="https://akuma.gen-matsuda.co"]'),function(a){a.href+='&src='+encodeURIComponent(AKUMA_FROM.src)+'&post='+encodeURIComponent(AKUMA_FROM.post)});
+  [].forEach.call(document.querySelectorAll('a[href^="https://akuma.gen-matsuda.co/read"]'),function(a){a.href+='&src='+encodeURIComponent(AKUMA_FROM.src)+'&post='+encodeURIComponent(AKUMA_FROM.post)});
 })();
 (function(){
   // 残り日数=ページを下るほど減る。扉で120、戸口で1。
@@ -745,6 +792,10 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
     els.forEach(function(e){io.observe(e)});
     setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},4000);
   }else{els.forEach(function(e){e.classList.add('on')})}
+  // スマホの固定の帯=一画面目のボタンが上に消えたら出す・下の売り場では隠す
+  var dk=document.getElementById('dock'),hc=document.getElementById('heroCta');
+  function dock(){var on=hc.getBoundingClientRect().bottom<40&&g.getBoundingClientRect().top>innerHeight*0.6;if(on!==dk.classList.contains('on')){dk.classList.toggle('on',on);dk.setAttribute('aria-hidden',on?'false':'true');[].forEach.call(dk.children,function(x){x.tabIndex=on?0:-1})}}
+  addEventListener('scroll',dock,{passive:true});addEventListener('resize',dock);dock();
   // 試し読みの縦書き=縦の車輪で横へ送る(端に着いたらページの送りに戻す)
   var pg=document.getElementById('page');
   pg.addEventListener('wheel',function(e){
