@@ -153,6 +153,17 @@
   footer p{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);margin:0;line-height:2}
   footer a{color:var(--smoke);text-decoration:none;border-bottom:1px solid var(--line)}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* 小説の段(2026-12-16) */
+  .nov img{display:block;width:100%;height:auto;margin:20px 0 4px;border:1px solid var(--line)}
+  .nov ol{list-style:none;counter-reset:n;margin:26px 0 14px;border-top:1px solid var(--line)}
+  .nov li{counter-increment:n;position:relative;padding:13px 0 13px 46px;border-bottom:1px solid var(--line);font-size:14px;color:var(--smoke);line-height:1.8}
+  .nov li::before{content:"0" counter(n);position:absolute;left:0;top:14px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--gold)}
+  .nov li b{display:block;color:var(--bone);font-weight:600;font-size:15px}
+  .nov-l a{display:flex;align-items:center;min-height:44px;font-size:14px}
+  .nov .cta{white-space:normal}.nov .cta-sub{color:var(--smoke);font-size:13px}
+  .nov.top{padding:20px 0 30px;margin:0 0 30px;border-top:1px solid var(--gold)}
+  .nov.top .sec-t{margin-bottom:10px}
+  .nov.top h2{font-size:clamp(21px,5.6vw,34px);color:var(--ember)}
 </style>
 
 <div class="wrap">
@@ -172,6 +183,24 @@
   <a class="cta" href="https://note.com/gen_matsuda/membership" rel="noopener">国民になる ── 月2,980円</a>
   <span class="cta-sub">noteの参加の画面が開きます。三つの会が並ぶので、「善意立国」(月2,980円)を選んでください</span>
 </header>
+
+<!-- 2026-12-16: 小説の段(足すだけ)。小説のページから来た人には、見出しのすぐ下に出す -->
+<section class="nov" id="novel">
+  <p class="sec-t">国民と、小説</p>
+  <h2>国民は、『悪魔のファイナンス』全120話を、追加料金なしで読めます。</h2>
+  <p>月2,980円の会費の中で、<b>最終話まで。縦書きのPDFも受け取れます。</b>小説を別に買う必要はありません。</p>
+  <img src="akuma/img/og.jpg" width="1200" height="630" alt="長編小説『悪魔のファイナンス』の表紙" loading="lazy">
+  <a class="cta" href="https://note.com/gen_matsuda/membership" rel="noopener">国民になって、全話を読む</a>
+  <span class="cta-sub">月2,980円。noteに三つの会が並ぶので、「善意立国」を選んでください</span>
+  <ol>
+    <li><b>noteで「善意立国」に入る。</b>月2,980円です。</li>
+    <li><b>今月の合言葉を見る。</b>国民だけが読めるnoteの記事に、毎月の合言葉があります。</li>
+    <li><b>読むサイトに、合言葉を入れる。</b>『悪魔のファイナンス』全120話が開きます。</li>
+  </ol>
+  <p class="fine">入った月の会費がかかり、次の会費は翌月1日です。初月無料ではありません。いつでもやめられます。</p>
+  <p class="nov-l"><a href="https://note.com/gen_matsuda/n/n0739476303e9" rel="noopener">もう国民の方は、今月の合言葉へ →</a><a href="https://akuma.gen-matsuda.co/read?ep=1&amp;src=hyaku&amp;post=hyaku">第15話までは、どなたでも無料です。第1話を読む →</a></p>
+</section>
+<script>(function(){var f=/[?&]src=akuma/.test(location.search)||/akuma/.test(document.referrer);if(!f)return;var n=document.getElementById('novel'),h=document.querySelector('.hero h1');n.classList.add('top');h.insertAdjacentElement('afterend',n);var i=n.querySelector('img');i.loading='eager';try{gtag('event','novel_join_view',{page_path:location.pathname})}catch(_){}})();</script>
 
 <section>
   <p class="sec-t">01 ── 受け取り明細</p>
@@ -268,6 +297,14 @@
         <div class="d">毎日どれかの講座が出ます。<b>恋愛</b>(動かす技)・<b>AI</b>(AI社員の使い方。講師は佐藤本人)・<b>お金の教養</b>(優待と決算書の読み方)・<b>仕事・起業</b>(A4一枚で売る)・<b>心理・習慣</b>・<b>文章・発信・note攻略</b>(佐藤の運営を公開実験で)・<b>学び直し・英語・資格</b>・<b>子育て</b>・<b>国</b>(週一)。どの講座も、世に言う実用 → 落差 → <b>動かす技は、これ</b> → 佐藤ならでは → 善意立国ならこう読む。<b>第三段(そのまま使える手順と文)は、八つとも国民だけ</b>が読めます。株は銘柄の推奨も値動きの予想もしません。</div>
         <span class="eg">恋愛第一回: 「数を打て」の代わりに、返事を求めない三行。／お金の教養第一回: 届いた優待の紙を三分で読む五点。／仕事・起業第一回: A4一枚で「もう払っている人」に売る。</span>
         <span class="eg">年代別も七本: 十代なら、こうしろ 〜 七十代なら、こうしろ(十月)。二十代=二回目の約束は「一回目の真ん中」で。七十代=便箋一枚、返信不要。</span>
+      </div>
+    </div>
+
+    <div class="row nov-r">
+      <div class="when"><span class="k">そして</span><span class="j">小説</span></div>
+      <div class="what">
+        <div class="t">長編小説『悪魔のファイナンス』全120話 ── 追加料金なし</div>
+        <div class="d">最終話まで、縦書きのページと縦書きのPDFで読めます。別に買うと<b>5,800円</b>の一冊です。<a href="#novel">読み方を見る</a></div>
       </div>
     </div>
 

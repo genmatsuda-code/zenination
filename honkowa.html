@@ -95,6 +95,11 @@
   .ticket .lead1-t{font-family:var(--heavy);font-weight:700;color:#fff;font-size:clamp(22px,5.6vw,34px);line-height:1.35;letter-spacing:.02em}
   .ticket .lead1-s{margin:10px 0 14px;color:var(--w2,#cfcfcf);font-size:14px;line-height:1.7}
   .ticket .nv{margin-top:16px;padding:12px 14px;border-left:3px solid var(--blood);background:rgba(200,16,46,.08);font-size:14px;line-height:1.75;color:#e6e6e6}
+  .ticket .yg{margin:14px 0 2px;font-size:14px;line-height:1.8;color:#e6e6e6} .ticket .yg b{display:block;font-size:20px;line-height:1.6;color:#fff}
+  .ticket .yg a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+  #yomi{scroll-margin-top:56px}
+  .pick{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:#b9b9b9} .pick b{color:#fff} .nv .nv-s{font-size:12.5px;color:#b9b9b9;margin-top:6px}
+  .fixl{margin-top:10px;padding-left:10px;border-left:2px solid var(--blood);font-size:13px} .fixl a{color:inherit}
   .ticket .nv p{margin:0} .ticket .nv b{color:#fff;font-size:16px}
   .ticket .nv-l a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px} .ticket .nv-l a[hidden]{display:none}
   .ticket .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
@@ -246,10 +251,14 @@
     <div class="lead1">
       <p class="lead1-t">上場企業の社長が、<br>2021年から毎朝自分で書く部屋。</p>
       <p class="lead1-s">相場の見立て、会社の外に出せる範囲の話、負けた取引も。会員が返信すれば、本人が返します。</p>
+      <!-- 2026-12-16: 読む理由(予言の記録)を入会ボタンの手前に。下の段はそのまま(Astraの司令) -->
+      <p class="yg"><b>予言が、的中する部屋。</b>値段の予言は、決着した11本のうち10本が的中(2026年9月〜12月6日)。外れた一本も、負けた勝負も、全部載せています。<a href="#yomi">本人の言葉と、その後の値を見る ↓</a></p>
       <a class="cta" href="https://note.com/gen_matsuda/membership">本怖に入る <span class="p">¥2,980 / MONTH</span></a>
+      <p class="pick">noteに三つの会が並びます。<b>「本怖」</b>を選んでください。入った月の会費がかかり、次の会費は翌月1日です。</p>
       <!-- 2026-12-15: 小説の半額の段(足すだけ・前の段は一つも消していない)。12/16 10:00を過ぎると、字と「今月の合言葉」の行が自分で替わる -->
       <div class="nv" id="novel">
         <p><b>会員の方は、小説が半額。</b><br>松田元の長編小説『悪魔のファイナンス』が、5,800円のところ2,900円。<span id="nvWhen" style="white-space:nowrap">12月16日(水)10時から。</span></p>
+        <p class="nv-s">今月、本怖に入って小説も買うと、会費2,980円と本代2,900円で、合わせて5,880円。本代は一度だけです。</p>
         <p class="nv-l"><a href="https://akuma.gen-matsuda.co/read?ep=1&amp;utm_source=honkowa&amp;utm_medium=lp&amp;utm_campaign=akuma&amp;utm_content=hlp">第1話を、無料で読む →</a><a id="nvKey" hidden href="https://note.com/gen_matsuda/n/n1c56468ff37f">会員の方は、今月の合言葉へ →</a></p>
       </div>
       <script>if(Date.now()>=Date.parse('2026-12-16T10:00:00+09:00')){document.getElementById('nvWhen').textContent='発売中です。';document.getElementById('nvKey').hidden=false;}</script>
@@ -507,7 +516,7 @@
   <p class="lead">毎朝、本人が書きます。相場の見立て、会社の外に出せる範囲の話、負けた取引も。会員が返信すれば、本人が返します。</p>
   <div class="two">
     <div><div class="t">INSIDE</div><h3>中で読める物</h3><p>本人の相場観と、その日の判断。<b>当たった話も、外れた話も</b>そのまま。株と暗号資産の話が一番多い部屋です。</p></div>
-    <div><div class="t">NEVER</div><h3>中でも書かない物</h3><p>自社(abc)の<b>未公開の事実</b>。値段の予言。「必ず上がる」。この三つは中でも書きません。それが、この部屋が2021年から続いている理由です。</p></div>
+    <div><div class="t">NEVER</div><h3>中でも書かない物</h3><p>自社(abc)の<b>未公開の事実</b>。値段の予言。「必ず上がる」。この三つは中でも書きません。それが、この部屋が2021年から続いている理由です。</p><p class="fixl">直し(12月16日): 値段の予言は、いまは本人が中で書いています。当たった物も外れた物も、<a href="#yomi">「予言が、的中する部屋。」</a>の段に全部載せています。自社の未公開の事実と、「必ず上がる」という約束は、これからも書きません。</p></div>
   </div>
 </div></section>
 
@@ -523,6 +532,7 @@
   <div class="lbl"><b>10</b> JOIN</div>
   <h2>入った月から、<b>数え始める。</b></h2>
   <a class="cta" href="https://note.com/gen_matsuda/membership">本怖に入る <span class="p">¥2,980 / MONTH</span></a>
+  <p class="pick">noteに三つの会が並びます。<b>「本怖」</b>を選んでください。入った月の会費がかかり、次の会費は翌月1日です。</p>
   <p class="lines">バーンの量も帯も記録であって、会費の値打ち・利回り・WWBの値段を約束する物ではありません。帯(SBT)に金銭の価値はなく、譲渡も売買もできません。食事の招待は帯を持つ方への個別の連絡で、日程と場所は一人ずつ相談します。招いた記録に金銭の返礼はなく、数えるのは直接招いた一段だけです。本怖の中の話は自社の未公開の事実に触れず、一人一人の売買の相談には答えません。</p>
 </div></section>
 </main>
