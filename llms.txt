@@ -23,3 +23,4 @@
 - [Amazon(Kindle版・5,800円)](https://www.amazon.co.jp/dp/B0HWKS18TS)
 - [読むサイト(目次・無料の第1〜15話)](https://akuma.gen-matsuda.co/)
 - [読むサイトの説明(llms.txt)](https://akuma.gen-matsuda.co/llms.txt)
+- [くわしい説明(llms-full.txt)](https://akuma.gen-matsuda.co/llms-full.txt)
