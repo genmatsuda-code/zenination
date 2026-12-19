@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zenination.gen-matsuda.co/sitemap-akuma.xml
