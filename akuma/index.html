@@ -434,6 +434,12 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 .fixlog{margin-top:22px;font-size:12px;line-height:1.9;color:var(--bone3)}
 .fixlog summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bone2)}
 .fixlog p{margin:6px 0 0}
+.mini{margin:6px 0 18px;padding:12px 16px;border:1px solid var(--gilt3)}
+.mini .o{display:flex;flex-wrap:wrap;gap:0 22px}
+.mini .o a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--gilt);font-size:13.5px;font-weight:700;letter-spacing:.04em;text-decoration:none}
+.mini .o a i{font-style:normal;font-family:var(--mono);font-weight:400}
+.mini .f{font-size:12.5px;line-height:1.85;color:var(--bone2);margin-top:4px}
+@media(max-width:860px){.mini .o{flex-direction:column;gap:0}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),cl=function(v){return(v||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,24)},g=function(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},p=function(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(_){}},s=cl(q.get('src')||q.get('utm_source')),c=cl(q.get('post')||q.get('utm_content'));if(s==='yomu')s=c='';if(s&&!g('akuma.src')){p('akuma.src',s);p('akuma.post',c)}if(s){p('akuma.src2',s);p('akuma.post2',c)}var l=s||g('akuma.src2');window.AKUMA_FROM={src:l||g('akuma.src')||'lp',post:(s?c:l?g('akuma.post2'):g('akuma.post'))||'lp'}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{placement:a.getAttribute('data-pl')||undefined,page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});if(a.getAttribute('data-pl'))gtag('event','cta_click',{placement:a.getAttribute('data-pl'),episode_no:0,action:'to_gate',transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
@@ -447,18 +453,6 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 </div>
 
 <!-- 扉 -->
-<!-- 12/20 一番上の答え(虎の注文・足すだけ) -->
-<section class="ans" id="kotae" aria-label="この本について">
-  <div class="w">
-    <p class="a">『悪魔のファイナンス』は、資金が尽きるまで120日の上場企業を描く金融ハードボイルド。全120話のうち第15話まで登録なしで試し読みできます。</p>
-    <div class="b3">
-      <a class="m" href="https://www.amazon.co.jp/dp/B0HWKS18TS" target="_blank" rel="noopener" data-cv="kindle_click" data-pl="lp_answer">Kindle版を買う｜5,800円(税込)<i>↗</i></a>
-      <a href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click" data-pl="lp_answer">15話まで無料で読む<i>→</i></a>
-    </div>
-    <p class="o"><a href="#price" data-cv="novel_member_info_click" data-pl="lp_answer">会員割引・会員特典を見る<i>↓</i></a><a href="https://akuma.gen-matsuda.co/kau?from=lp_answer_pdf&amp;pdf=1" data-cv="novel_book_click" data-pl="lp_answer_pdf">PDF付きで買う｜5,800円(税込)<i>→</i></a><a href="https://akuma.gen-matsuda.co/read?ep=16#help" data-cv="novel_owner_click" data-pl="lp_answer">購入済みの方はこちら<i>→</i></a></p>
-    <p class="f">Kindle版はAmazonで買い、Kindleのアプリで読みます。縦書きのPDFは付きません。</p>
-  </div>
-</section>
 
 <header class="hero">
   <div class="art" role="img" aria-label="フランス・フロリス『反逆天使の墜落』(1554年)"></div>
@@ -775,11 +769,13 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
       <a class="btn sub" href="#read">第1話の試し読みに戻る<i>↑</i></a>
     </div>
     <p class="fine">Kindle版・PDF付き(カード払い)・noteの一冊は、どれも5,800円(税込)の買い切りです。</p>
+    <!-- 12/20 13:5x 松田さん「LP一番上の購入頁って必須なの？邪魔じゃない？」=表紙より前の案内を、ここ(買い方の頭)へ移した(消していない) -->
+    <div class="mini"><p class="o"><a href="https://www.amazon.co.jp/dp/B0HWKS18TS" target="_blank" rel="noopener" data-cv="kindle_click" data-pl="lp_price_top">Kindle版を買う｜5,800円(税込)<i>↗</i></a><a href="https://akuma.gen-matsuda.co/read?ep=1" data-cv="novel_read_click" data-pl="lp_price_top">15話まで無料で読む<i>→</i></a><a href="#hk-row" data-cv="novel_member_info_click" data-pl="lp_price_top">会員割引・会員特典を見る<i>↓</i></a><a href="https://akuma.gen-matsuda.co/kau?from=lp_price_top_pdf&amp;pdf=1" data-cv="novel_book_click" data-pl="lp_price_top_pdf">PDF付きで買う｜5,800円(税込)<i>→</i></a><a href="https://akuma.gen-matsuda.co/read?ep=16#help" data-cv="novel_owner_click" data-pl="lp_price_top">購入済みの方はこちら<i>→</i></a></p><p class="f">Kindle版はAmazonで買い、Kindleのアプリで読みます。縦書きのPDFは付きません。</p></div>
     <dl class="ways" id="price">
       <div><dt>Kindle版を買う<small>Amazon</small></dt><dd><b>5,800<i>円(税込)</i></b>全120話。Kindleのアプリで読めます。縦書きのPDFは付きません。<a class="" href="https://www.amazon.co.jp/dp/B0HWKS18TS" target="_blank" rel="noopener" data-cv="kindle_click" data-pl="lp_price">Amazonで買う<i>↗</i></a></dd></div>
       <div class="best" id="buy-pdf"><dt>PDF付きで買う<small>カード払い</small></dt><dd><b>5,800<i>円(税込)</i></b>カードで支払うと、すぐに全120話が読めます。縦書きのPDFもダウンロードできます。<a class="solid" href="https://akuma.gen-matsuda.co/kau?from=lp_price&amp;pdf=1" data-cv="novel_book_click" data-pl="lp_price">カードで買う｜5,800円<i>→</i></a></dd></div>
       <div><dt>noteで買う<small>note</small></dt><dd><b>5,800<i>円(税込)</i></b>noteの記事として買えます。購入した記事の「全話を開く」を押すと、このサイトで全120話を読めます。縦書きのPDFも受け取れます。<a href="https://note.com/gen_matsuda/n/ne6ccf06fae95" target="_blank" rel="noopener" data-cv="note_purchase_click" data-pl="lp_price_note">noteで買う<i>↗</i></a></dd></div>
-      <div><dt>本怖の会員の方<small>会員割引</small></dt><dd><b>2,900<i>円(税込)</i></b>本怖の会員は2,900円で購入できます。本怖の会員にお届けしている合言葉を、買う時に入れてください。本怖は、松田元のnoteの月額会員(月2,980円)です。本の代金は会費とは別にかかります。<a href="https://akuma.gen-matsuda.co/read?ep=16&amp;half=1" data-cv="novel_half_click" data-pl="lp_price_half">合言葉を入れて2,900円で買う<i>→</i></a><a href="https://zenination.gen-matsuda.co/honkowa.html?src=akuma_lp" data-cv="novel_honkowa_click">本怖の会員になる<i>→</i></a></dd></div>
+      <div id="hk-row"><dt>本怖の会員の方<small>会員割引</small></dt><dd><b>2,900<i>円(税込)</i></b>本怖の会員は2,900円で購入できます。本怖の会員にお届けしている合言葉を、買う時に入れてください。本怖は、松田元のnoteの月額会員(月2,980円)です。本の代金は会費とは別にかかります。<a href="https://akuma.gen-matsuda.co/read?ep=16&amp;half=1" data-cv="novel_half_click" data-pl="lp_price_half">合言葉を入れて2,900円で買う<i>→</i></a><a href="https://zenination.gen-matsuda.co/honkowa.html?src=akuma_lp" data-cv="novel_honkowa_click">本怖の会員になる<i>→</i></a></dd></div>
       <div><dt>善意立国の会員特典<small>会費の中で読める</small></dt><dd><b>月2,980<i>円(会費)・本の追加料金なし</i></b>善意立国の会員は追加料金なしで全120話を読めます。縦書きのPDFも受け取れます。会員だけが読めるnoteの記事にある、その月の合言葉を入れて開きます。いつでも退会できます。<a href="https://akuma.gen-matsuda.co/read?ep=16#help" data-cv="novel_member_code_link" data-pl="lp_price_zen">合言葉を入れて読む<i>→</i></a><a href="https://zenination.gen-matsuda.co/hyaku.html?src=akuma_lp" data-cv="novel_join_click">善意立国の会員になる<i>→</i></a></dd></div>
       <div id="owner"><dt>購入済みの方<small>もう一度読む</small></dt><dd>もう一度買う必要はありません。カードで買った方は「読む鍵」(AKM-から始まる一行)、noteで買った方はnoteの記事の「全話を開く」で、別のスマホやパソコンでも開けます。Kindle版は、Kindleのアプリで読めます。<a href="https://akuma.gen-matsuda.co/read?ep=16#help" data-cv="novel_owner_click" data-pl="lp_price_owner">購入済みの方はこちら<i>→</i></a></dd></div>
     </dl>
@@ -791,6 +787,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 <section class="faq" id="towa" style="padding:70px 0 0">
   <div class="wrap" style="max-width:760px">
     <div class="lab"><b>この本について</b></div>
+    <p class="about-p">『悪魔のファイナンス』は、資金が尽きるまで120日の上場企業を描く金融ハードボイルド。全120話のうち第15話まで登録なしで試し読みできます。</p>
     <p class="about-p">『悪魔のファイナンス』は、上場会社の社長・瀬尾彰が、資金が尽きるまでの120日で「株を刷って、コインを買いなさい」という一言に負けるまでを書いた、全120話の金融ハードボイルドです。舞台はクアラルンプール。盟友で会社の金庫番の男が死に、三億円が消え、銀行と監査法人が手を引く中で、法には触れない一手が差し出されます。著者は上場企業の経営者・松田元(著者名は「松田元to佐藤」)です。</p>
     <p class="fine" style="margin-top:26px">この本の読みどころを、質問ごとにまとめたページもあります。<a href="https://akuma.gen-matsuda.co/sagasu/kinyu-shosetsu" style="color:var(--gilt);border-bottom:1px solid var(--gilt2)">金融小説として</a>・<a href="https://akuma.gen-matsuda.co/sagasu/keizai-shosetsu" style="color:var(--gilt);border-bottom:1px solid var(--gilt2)">経済小説として</a>・<a href="https://akuma.gen-matsuda.co/sagasu/hardboiled" style="color:var(--gilt);border-bottom:1px solid var(--gilt2)">ハードボイルドとして</a>・<a href="https://akuma.gen-matsuda.co/sagasu" style="color:var(--gilt);border-bottom:1px solid var(--gilt2)">ほかの問い</a></p>
     <p class="fine"><a href="https://akuma.gen-matsuda.co/ep/1" style="color:var(--gilt);border-bottom:1px solid var(--gilt2)">第1話を、横書きで読む(無料)</a></p>
@@ -831,7 +828,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
       <details class="fixlog"><summary>このページの直しの記録</summary>
         <p>12月16日: 善意立国の会員特典に「この先の作品も全部」と書いていました。いまお約束できるのは、『悪魔のファイナンス』全120話と縦書きのPDFです。この先の作品をどうするかは、まだ決まっていません。決まったらお知らせします。</p>
         <p>12月19日: はじめ「Kindle版は、近日発売です」と書いていました。12月19日に発売しました。</p>
-        <p>12月20日: 表紙のすぐ下に置いていた三つの案内(無料で読む・この一冊を買う・善意立国の会員になって読む)を、ページの一番上と「買い方」の段にまとめました。中身は同じです。</p>
+        <p>12月20日: 表紙のすぐ下に置いていた三つの案内(無料で読む・この一冊を買う・善意立国の会員になって読む)を、「買い方」の段にまとめました。同じ日の昼に表紙より前に置いた答えの一文と案内は、「この本について」の段と「買い方」の段の頭へ移しました。中身は同じです。</p>
       </details>
     </div>
   </div>
