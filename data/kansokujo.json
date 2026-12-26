@@ -1,12 +1,12 @@
 {
- "asOf": "2026-12-26T01:14:28.156Z",
+ "asOf": "2026-12-26T02:17:53.673Z",
  "nyan": {
   "wallets": {
    "Abt54GpGwR4rnFzrSiCnKhLf1Hj1GJ9qCCfZAz7Jknyv": 0,
    "D6T8HzLGHU4K2mgpSsRZHbYXwZ7RUQFmF8aeNeRyeyjT": 0,
    "AZN2KdS2TLy4g49XSaYF3rwnhDtQhsDNAsAMSGix2yhM": 0,
    "EZsS49ApgjxcCbu7eufiFnfupSHJqP8JaRnXoYqUqjKB": 0,
-   "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1": 3830653441.533774,
+   "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1": 3830694241.94045,
    "CgH6BbwFanjEaNrn3dBqRKXVhcDYDsKCvUEPw6eGCHWw": 1300000100
   },
   "supply": 49311361966.2648
@@ -14,7 +14,7 @@
  "wwb": {
   "wallets": {
    "0x029972f6c9baf23ae0bf60bf666fd290257cd5e8": 5773905,
-   "0x152327f9fa1ccb7eced95a2973830dc9e2206ec2": 2051006.453,
+   "0x152327f9fa1ccb7eced95a2973830dc9e2206ec2": 2049314.294,
    "0x28b3e7dac5322c081b26b1436a04936b6393330d": 0,
    "0x363bded187554f69102a6360d82a62ebebac444d": 627536.964,
    "0x92433de259e47c4c7b8fc1b08c9a70d22cb30a45": 0,
@@ -24,7 +24,7 @@
    "0x03cc5fef38896537c10fcb30a53a1b12be101da6": 58690,
    "0x5db284d904f0e5f477433e6132e30fa939c72849": 222115051.64
   },
-  "supply": 1107842914.297
+  "supply": 1107841222.139
  },
  "failed": []
 }
