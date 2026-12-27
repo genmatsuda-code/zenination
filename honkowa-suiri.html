@@ -53,6 +53,10 @@ details p{padding:18px 0 2px;font-size:17px}
 .heya .l{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:10px}
 .heya a,.heya button{display:inline-flex;align-items:center;min-height:48px;font:inherit;font-weight:700;color:var(--w);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--blood);text-underline-offset:6px}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+.om{margin-bottom:6px;font-size:14px;color:var(--w2)}
+.heya .tsuki{margin-top:10px}
+.heya .tsuki a{font-weight:400;font-size:15px;line-height:1.7}
+.tsuki small{display:block;font-size:13px;line-height:1.8}
 @media(max-width:480px){.toi{grid-template-columns:minmax(0,1fr)}.toi .n{margin-bottom:14px}summary{width:100%}}
 </style>
 </head>
@@ -63,14 +67,16 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 <section class="toi"><p class="n" aria-hidden="true">一</p><div><h2>大みそかに届いた年賀状。切手も消印もないのに、郵便局員が届けた。<span class="nz">なぜ？</span></h2><details data-q="1"><summary>答えの一例</summary><p>郵便局員の娘が、仕事帰りに実家の郵便受けに入れた。</p></details></div></section>
 <section class="toi"><p class="n" aria-hidden="true">二</p><div><h2>午後十一時五十九分に乗った電車を、去年と同じ日に降りた。年は越したのに、<span class="nz">なぜ？</span></h2><details data-q="2"><summary>答えの一例</summary><p>去年も今年も、降りたのは一月一日。毎年同じ列車で初詣に行く。</p></details></div></section>
 <section class="toi"><p class="n" aria-hidden="true">三</p><div><h2>元日の朝、父から「来年もよろしく」と電話があった。父の時計も私の時計も正しい。<span class="nz">なぜ？</span></h2><details data-q="3"><summary>答えの一例</summary><p>父はまだ大みそかのハワイから、日本にいる私に電話をかけていた。</p></details></div></section>
+<section class="toi omake"><p class="n" aria-hidden="true">余</p><div><p class="om">おまけの一問</p><h2>兄が「父さんの遺言を録音したのは、夜の九時だ」と言って、再生のボタンを押した。父の声の後ろで、柱時計の音が十二回鳴った。家の時計はどれも合っている。録音に細工はなく、兄の話も本当だ。<span class="nz">なぜ？</span></h2><details data-q="4"><summary>答えの一例</summary><p>父のそばで、テレビの推理ドラマが真夜中の場面に差しかかっていた。</p></details></div></section>
 <section class="shosetsu"><p>一問目で、郵便局員は勤務中だと思いましたか。では、社長が語る話に、あなたはどんな前提を足すでしょう。</p><a class="go" href="https://akuma.gen-matsuda.co/read?ep=1&amp;utm_source=honkowa&amp;utm_medium=lp&amp;utm_campaign=nazo1227&amp;utm_content=nazo1227"><span>松田元『悪魔のファイナンス』第1話を読む</span><span aria-hidden="true">→</span></a></section>
-<section class="heya"><p>本怖は、上場企業の社長が、2021年から毎朝自分で書く部屋です。</p><div class="l"><a href="honkowa.html">本怖のページを見る</a><button type="button" id="okuru">この三問を友だちに送る</button></div></section>
+<section class="heya"><p>本怖は、上場企業の社長が、2021年から毎朝自分で書く部屋です。</p><div class="l"><a href="honkowa.html">本怖のページを見る</a><button type="button" id="okuru">この三問を友だちに送る</button></div><p class="tsuki"><a href="https://note.com/gen_matsuda/n/nc9a38f8b0136" target="_blank" rel="noopener" id="tsuki">本怖をひと月分だけ読む(noteで680円・有料)</a><small>経営者の、2024年6月の日記です。毎日の災難の話と、相場の話が入っています。</small></p></section>
 </main>
 <script>
 document.querySelectorAll('details').forEach(function (d) {
   d.addEventListener('toggle', function () { if (d.open) gtag('event', 'nazo_answer_open', { question: d.dataset.q }); });
 });
 document.querySelector('.go').addEventListener('click', function () { gtag('event', 'novel_read_click', { placement: 'nazo1227', transport_type: 'beacon' }); });
+document.getElementById('tsuki').addEventListener('click', function () { gtag('event', 'honkowa_month_click', { placement: 'suiri', transport_type: 'beacon' }); });
 document.getElementById('okuru').addEventListener('click', function () {
   var b = this, u = document.querySelector('link[rel=canonical]').href, t = document.title;
   gtag('event', 'nazo_share');
