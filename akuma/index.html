@@ -445,6 +445,23 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 .read .kl{color:#55503f;border-color:#7a6534}
 .kwhy{display:block;font-size:12px;color:var(--bone2);margin-top:6px;letter-spacing:.04em}
 .read .kwhy{color:#55503f}
+/* 12/28 背の低いパソコンの窓: 左上の小さな字を一行に並べ、大きな一文と重ねない */
+@media (min-width:861px) and (max-width:899.98px) and (max-height:750.98px),(min-width:900px) and (max-width:1099.98px) and (max-height:702.98px),(min-width:1100px) and (max-width:1199.98px) and (max-height:718.98px),(min-width:1200px) and (max-width:1299.98px) and (max-height:738.98px),(min-width:1300px) and (max-width:1399.98px) and (max-height:760.98px),(min-width:1400px) and (max-width:1499.98px) and (max-height:778.98px),(min-width:1500px) and (max-height:792.98px){
+  .hero .kick{top:56px;display:flex;align-items:baseline;white-space:nowrap}
+  .hero .kick p{margin:0 0 0 1.6em}
+  .hero .kick p br{display:none}
+  .hero .kick p span{margin-left:1.4em}
+}
+@media (min-width:861px) and (max-width:899.98px) and (max-height:720.98px),(min-width:900px) and (max-width:1099.98px) and (max-height:702.98px),(min-width:1100px) and (max-width:1199.98px) and (max-height:718.98px),(min-width:1200px) and (max-height:720.98px){
+  .title{top:calc(50% + 9px)}
+  .catch{bottom:88px}
+  .catch h1{line-height:1.46}
+  .catch p{margin-top:12px;line-height:1.85}
+  .catch .cta{margin-top:18px}
+  .catch .buyfact{margin-top:10px}
+}
+/* 背の高い窓: 題の一字目が上の帯に隠れない大きさで止める(高さ1100の時と同じ大きさ) */
+@media(min-width:861px) and (min-height:1101px) and (max-height:2399.98px){.title{font-size:min(138.6px,21vw)}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),cl=function(v){return(v||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,24)},g=function(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},p=function(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(_){}},s=cl(q.get('src')||q.get('utm_source')),c=cl(q.get('post')||q.get('utm_content'));if(s==='yomu')s=c='';if(s&&!g('akuma.src')){p('akuma.src',s);p('akuma.post',c)}if(s){p('akuma.src2',s);p('akuma.post2',c)}var l=s||g('akuma.src2');window.AKUMA_FROM={src:l||g('akuma.src')||'lp',post:(s?c:l?g('akuma.post2'):g('akuma.post'))||'lp'}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{placement:a.getAttribute('data-pl')||undefined,page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});if(a.getAttribute('data-pl'))gtag('event','cta_click',{placement:a.getAttribute('data-pl'),episode_no:0,action:'to_gate',transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
@@ -465,7 +482,7 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
   <div class="frame"></div>
   <div class="kick">
     <div class="lab"><b>長編小説</b></div>
-    <p>全120話<br>金融ハードボイルド</p>
+    <p>全120話<br><span>金融ハードボイルド</span></p>
   </div>
   <div class="title" aria-label="悪魔のファイナンス"><span>悪魔の</span><span>ファイナンス</span></div>
   <div class="catch">
