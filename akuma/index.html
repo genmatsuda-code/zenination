@@ -465,7 +465,39 @@ ruby{ruby-position:over}rt{font-size:.5em;line-height:1;letter-spacing:0;font-we
 @media(min-width:861px) and (min-height:1101px) and (max-height:2399.98px){.title{font-size:min(138.6px,21vw)}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var q=new URLSearchParams(location.search),cl=function(v){return(v||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,24)},g=function(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},p=function(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(_){}},s=cl(q.get('src')||q.get('utm_source')),c=cl(q.get('post')||q.get('utm_content'));if(s==='yomu')s=c='';if(s&&!g('akuma.src')){p('akuma.src',s);p('akuma.post',c)}if(s){p('akuma.src2',s);p('akuma.post2',c)}var l=s||g('akuma.src2');window.AKUMA_FROM={src:l||g('akuma.src')||'lp',post:(s?c:l?g('akuma.post2'):g('akuma.post'))||'lp'}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{placement:a.getAttribute('data-pl')||undefined,page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});if(a.getAttribute('data-pl'))gtag('event','cta_click',{placement:a.getAttribute('data-pl'),episode_no:0,action:'to_gate',transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post});}catch(_){}},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+  // ==来た道== 12/29 今回どこから来たか(元=tools/kita-michi.js。ここだけ直さない)。見るのは住所の印と、来た元のホスト名だけ。元の住所の全文・検索語は残さず、送らない。
+  var MICHI = (function () {
+    var cl = function (v) { return (v || '').toLowerCase().replace(/[^a-z0-9_\-]/g, '').slice(0, 24); };
+    var AI = [['chatgpt', /^(chatgpt\.com|chat\.openai\.com)$/], ['perplexity', /^perplexity\.ai$/], ['gemini', /^(gemini|bard)\.google\.com$/], ['copilot', /^copilot\.(microsoft\.com|cloud\.microsoft)$/], ['claude', /^claude\.ai$/], ['grok', /^grok\.com$/], ['deepseek', /^chat\.deepseek\.com$/], ['genspark', /^genspark\.ai$/], ['felo', /^felo\.ai$/]];
+    var SE = [['bing', /^([a-z]{2}\.)?bing\.com$/], ['yahoo', /^([a-z]+\.)?search\.yahoo\.(com|co\.jp)$/], ['duckduckgo', /^duckduckgo\.com$/], ['brave', /^search\.brave\.com$/], ['ecosia', /^ecosia\.org$/], ['baidu', /^baidu\.com$/], ['naver', /^search\.naver\.com$/], ['startpage', /^startpage\.com$/]];
+    var pick = function (t, h) { for (var i = 0; i < t.length; i++) if (t[i][1].test(h)) return t[i][0]; return ''; };
+    var out = ['unknown', 'none'], old = null, same = false, nav = '';
+    try {
+      var q = new URLSearchParams(location.search), s = cl(q.get('src') || q.get('utm_source')), c = cl(q.get('post') || q.get('utm_content') || q.get('utm_campaign')) || 'none', h = '';
+      try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''; } catch (e) {}
+      var ck = /(?:^|; )kita_michi=([a-z0-9_\-]+)\.([a-z0-9_\-]+)/.exec(document.cookie); if (ck) old = [ck[1], ck[2]];
+      try { same = sessionStorage.getItem('kita.now') === '1'; sessionStorage.setItem('kita.now', '1'); } catch (e) {}
+      try { nav = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+      var inner = /^(lp|yomu|sagasu|work)$/.test(s) || (s === 'share' && q.get('utm_medium') === 'faq'), utm = s && !inner;
+      var own = h === location.hostname || /(^|\.)gen-matsuda\.co$/.test(h), hon = h === 'zenination.gen-matsuda.co' && /^(honkowa|hyaku)$/.test(s); // 本怖と百のページだけは、この部品が無いので、そのページの印を読む
+      var pay = /(^|\.)(stripe|link)\.com$/.test(h) || q.get('session_id') || q.get('cancelled');
+      var ai = pick(AI, h), se = pick(SE, h);
+      if (old && (pay || (same && (/^(reload|back_forward)$/.test(nav) || (!h && !utm))) || (own && !(hon && !same)))) out = old; // 決済から戻った・読み直した・同じ訪問の中を移った=替えない
+      else if (pay) out = ['unknown', 'none'];
+      else if (utm) { var a = /^(chatgpt|openai|perplexity|gemini|copilot|claude|grok|deepseek|genspark|felo)(com|ai)?$/.exec(s); out = a ? ['ai', c === 'none' ? (a[1] === 'openai' ? 'chatgpt' : a[1]) : c] : [/^(twitter|xcom|tco)$/.test(s) ? 'x' : s, c]; }
+      else if (own || (!h && inner)) out = old || ['own_site', c];
+      else if (ai) out = ['ai', ai];
+      else if (/^google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(h) || h === 'com.google.android.googlequicksearchbox') out = ['google_search', 'none'];
+      else if (se) out = ['other_search', se];
+      else if (/^((mobile\.)?(x|twitter)\.com|t\.co|com\.twitter\.android)$/.test(h)) out = ['x', 'none'];
+      else if (h) out = ['external', 'none'];
+      document.cookie = 'kita_michi=' + out.join('.') + '; max-age=2592000; path=/; SameSite=Lax' + (/(^|\.)gen-matsuda\.co$/.test(location.hostname) ? '; domain=gen-matsuda.co; Secure' : ''); // 読むサイトと仕事のサイトで同じ答えになるように、二つの間で一つだけ覚える(決まった短い字だけ・30日)
+    } catch (e) {}
+    return { latest_channel: out[0], latest_campaign: out[1] };
+  })();
+  // ==来た道 終わり==
+(function(){var q=new URLSearchParams(location.search),cl=function(v){return(v||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,24)},g=function(k){try{return localStorage.getItem(k)||''}catch(_){return ''}},p=function(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(_){}},s=cl(q.get('src')||q.get('utm_source')),c=cl(q.get('post')||q.get('utm_content'));if(s==='yomu')s=c='';if(s&&!g('akuma.src')){p('akuma.src',s);p('akuma.post',c)}if(s){p('akuma.src2',s);p('akuma.post2',c)}var l=s||g('akuma.src2');window.AKUMA_FROM={src:l||g('akuma.src')||'lp',post:(s?c:l?g('akuma.post2'):g('akuma.post'))||'lp'}})();gtag('config','G-V14PVPLDK9');gtag('event','novel_lp_view',{src:AKUMA_FROM.src,post:AKUMA_FROM.post,latest_channel:MICHI.latest_channel,latest_campaign:MICHI.latest_campaign});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cv]');if(!a)return;try{gtag('event',a.getAttribute('data-cv'),{placement:a.getAttribute('data-pl')||undefined,page_path:location.pathname,transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post,latest_channel:MICHI.latest_channel,latest_campaign:MICHI.latest_campaign});if(a.getAttribute('data-pl'))gtag('event','cta_click',{placement:a.getAttribute('data-pl'),episode_no:0,action:'to_gate',transport_type:'beacon',src:AKUMA_FROM.src,post:AKUMA_FROM.post,latest_channel:MICHI.latest_channel,latest_campaign:MICHI.latest_campaign});}catch(_){}},true);</script>
 </head>
 <body>
 
