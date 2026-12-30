@@ -269,7 +269,7 @@
     <dl>
       <div><dt>累計BURNED</dt><dd class="tab" id="total">0 <small>WWB</small></dd></div>
       <div><dt>燃えた日</dt><dd class="tab" id="days">0</dd></div>
-      <div><dt>満期 ── 燃え尽きる日</dt><dd class="cy tab" id="tgtDate">2140-02-11</dd></div>
+      <div><dt>満期 ── 燃え尽きる日</dt><dd class="cy tab" id="tgtDate">2134-07-03</dd></div>
       <div><dt>残り</dt><dd class="tab" id="tgtLeft">—</dd></div>
       <div><dt>次の行事</dt><dd class="red" id="nextEvent">毎月第2金曜・国主マッチの夜</dd></div>
       <div><dt>帯SBT</dt><dd>HonKowa ── <a href="honkowa-sbt-claim.html">11.16から受け取れます</a></dd></div>
@@ -388,7 +388,7 @@
 
 
 <div class="ticker" aria-hidden="true"><div class="rail" id="rail">
-  <span><b>HONKOWA.POST</b> <i>1,608 WWB</i> × 2.0</span><span><b>ZENINATION.POST</b> <i>804 WWB</i> × 1.0</span><span><b>BURN TARGET</b> <i>2140.02.11</i></span><span><b>MATCH #1</b> <i>40,235 WWB</i> 11.13の夜の分・11.17に燃えた</span><span><b>NEXT</b> <em>2ND FRI</em> 国主マッチの夜</span><span><b>HONKOWA SBT</b> 11.16から受け取れます</span><span><b>SEALED</b> 11月のコミットリスト <i>nt_65d875e851073f8c53</i></span><span><b>RATING</b> 白帯6M ／ 緑帯1Y ／ 黒帯3Y ／ 免許皆伝2021.07</span><span><b>FIRST PERK</b> <em>忘年会</em> 帯を持つ方へ個別に</span>
+  <span><b>HONKOWA.POST</b> <i>1,608 WWB</i> × 2.0</span><span><b>ZENINATION.POST</b> <i>804 WWB</i> × 1.0</span><span><b>BURN TARGET</b> <i class="tgtDot">2134.07.03</i></span><span><b>MATCH #1</b> <i>40,235 WWB</i> 11.13の夜の分・11.17に燃えた</span><span><b>NEXT</b> <em>2ND FRI</em> 国主マッチの夜</span><span><b>HONKOWA SBT</b> 11.16から受け取れます</span><span><b>SEALED</b> 11月のコミットリスト <i>nt_65d875e851073f8c53</i></span><span><b>RATING</b> 白帯6M ／ 緑帯1Y ／ 黒帯3Y ／ 免許皆伝2021.07</span><span><b>FIRST PERK</b> <em>忘年会</em> 帯を持つ方へ個別に</span>
 </div></div>
 
 <div class="house"><img src="assets/honkowa/house.jpg" alt="" loading="lazy" decoding="async"><span class="stamp">本怖</span><div class="wrap cap"><div class="lbl">THE ROOM ── SINCE 2021.07</div><h2>本当にあった怖い話</h2></div></div>
@@ -410,7 +410,7 @@
   <div class="stat">
     <div><div class="k">TOTAL BURNED</div><div class="v red tab" id="total2">0<small>WWB</small></div></div>
     <div><div class="k">DAYS</div><div class="v tab" id="days2">0<small>日</small></div></div>
-    <div><div class="k">BURN TARGET(ChronoBurnCurve)</div><div class="v tab" id="tgtDate2">2140-02-11</div></div>
+    <div><div class="k">BURN TARGET(ChronoBurnCurve)</div><div class="v tab" id="tgtDate2">2134-07-03</div></div>
   </div>
   <div class="chron" id="chron"><div class="empty"><b>NO DATA ── 点火前。</b>最初のバーンがOptimismに記録された日から、ここに一日一行ずつ並びます。日付・燃えた量・tx。書き換えは、誰にもできません。</div></div>
   <div class="grid3" style="grid-template-columns:1fr;margin-top:18px"><div class="cell"><div class="no">AIKONとは ── 燃えた記録に足す予定の、もう一つの燃料の口</div><h3>本怖の火と、同じ輪で燃える予定です。</h3><p>AIKONは、国主がJohnさんと海外(BVI)で作っているファンクラブです。ファンがWWBで先払いの点を買い、推しのAIのアイコンと話したり、作品を受け取ったりします。払われたWWBは運営の財布に入らず、Optimism上の受け口の契約に入り、払われた日から毎日、一枚残らず燃えます。abcの製品ではなく、国主の個人の事業の一つです。本番の支払いはまだ開いていません。最初の一枚が燃えた日に、この頁の燃えた記録へ行を足します。見本の台: <a href="https://aikon-demo.vercel.app" target="_blank" rel="noopener">aikon-demo.vercel.app</a></p></div></div>
@@ -565,11 +565,11 @@
       document.getElementById('voices').hidden=false;
     }).catch(function(){});
   })();
-  // 燃え尽きる日: OP Mainnet の ChronoBurnCurve(0x92433de259E47C4c7B8fC1b08C9A70D22CB30A45).targetDate() を eth_call で直に読む。読めなければ 2140-02-11 のまま
+  // 燃え尽きる日: OP Mainnet の ChronoBurnCurve(0x92433de259E47C4c7B8fC1b08C9A70D22CB30A45).targetDate() を eth_call で直に読む。読めなければ 2134-07-03 のまま
   (function(){
     var set=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t;};
-    var show=function(sec){var d=new Date(sec*1000),now=Date.now()/1000,left=Math.max(0,sec-now),y=Math.floor(left/31557600),dd=Math.floor((left-y*31557600)/86400);var iso=d.toISOString().slice(0,10);set('tgtDate',iso);set('tgtDate2',iso);set('tgtLeft',y+' 年 '+dd+' 日');};
-    show(Date.UTC(2140,1,11)/1000);
+    var show=function(sec){var d=new Date(sec*1000),now=Date.now()/1000,left=Math.max(0,sec-now),y=Math.floor(left/31557600),dd=Math.floor((left-y*31557600)/86400);var iso=d.toISOString().slice(0,10);set('tgtDate',iso);set('tgtDate2',iso);Array.prototype.forEach.call(document.querySelectorAll('.tgtDot'),function(e){e.textContent=iso.replace(/-/g,'.')});set('tgtLeft',y+' 年 '+dd+' 日');};
+    show(Date.UTC(2134,6,3)/1000);
     fetch('https://mainnet.optimism.io',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:'0x92433de259E47C4c7B8fC1b08C9A70D22CB30A45',data:'0x488c2ad2'},'latest']})}).then(function(r){return r.json()}).then(function(j){var h=j&&j.result;if(h&&/^0x[0-9a-f]{64}$/.test(h)){var sec=parseInt(h,16);if(sec>1e9&&sec<1e11)show(sec);}}).catch(function(){});
   })();
   // 数字: data/honkowa-hi.json {unit, mult, reasonHash, from, fires:[{day,amount,tx}]}。無ければ点火前のまま
