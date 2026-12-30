@@ -24,5 +24,17 @@
   s.querySelector('.an1').textContent = d[2]; s.querySelector('.an2').textContent = d[3];
   a.href = url(d, b);
   a.addEventListener('click', function () { try { root.gtag('event', 'an_' + b + '_' + d[0], { transport_type: 'beacon' }); } catch (e) {} });
+  // 善意立国だけ、1月1日〜3日は下にもう一本(初売りの商品券)。上の一本はそのまま。
+  var h = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  if (b === 'kuni' && h >= '2027-01-01' && h <= '2027-01-03') {
+    var w = s.querySelector('.wrap'), p1 = document.createElement('p'), p2 = document.createElement('p'), a2 = document.createElement('a');
+    p1.className = 'an1'; p1.style.marginTop = '40px'; p2.className = 'an2';
+    p1.textContent = '初売りで買った千円券が12枚。あと7回、毎回1,800円の買い物をするなら、今日は何枚出しますか。';
+    p2.textContent = 'お釣りが出なくても、現金を足す日を2回つくれば使い切れます。';
+    a2.textContent = '7回分の支払い例を見る';
+    a2.href = 'https://work.gen-matsuda.co/work/yomimono/fukubukuro-nakami-kau?utm_source=zenination&utm_medium=site&utm_campaign=annai01&utm_content=an_kuni_ticket31#part5';
+    a2.addEventListener('click', function () { try { root.gtag('event', 'an_kuni_ticket31', { transport_type: 'beacon' }); } catch (e) {} });
+    w.appendChild(p1); w.appendChild(p2); w.appendChild(a2);
+  }
   s.hidden = false;
 })(this);
