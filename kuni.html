@@ -4,6 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14PVPLDK9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V14PVPLDK9');</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="note.com/gen_matsuda/membership"]');if(!a)return;try{gtag('event','join_click',{page_path:location.pathname,link_text:(a.innerText||'').replace(/\s+/g,' ').trim().slice(0,40),transport_type:'beacon'});}catch(_){}},true);</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -22,6 +23,7 @@
 <meta name="referrer" content="strict-origin">
 <link rel="icon" href="https://thanksmap.jp/assets/favicon.svg">
 <style>
+  [hidden]{display:none!important}
   :root{
     --paper:#f4f1ea; --ink:#14120f; --sub:#5d574c; --line:rgba(20,18,15,.14);
     --hot:#cf3416; --hot-ink:#fff;
@@ -95,8 +97,9 @@
     <h1>先に知って、<br><span class="hot">稼ぐ。</span></h1>
     <p class="price">月<b>2,980</b>円。一日<b>100</b>円。</p>
     <p class="who">上場企業のCEOと、AIの社員が、あなたの側で働きます。</p>
-    <a class="cta" id="join" href="#" rel="noopener noreferrer">国民になる(番号を受け取る)</a>
+    <a class="cta" id="join" href="https://note.com/gen_matsuda/membership" rel="noopener noreferrer">国民になる(番号を受け取る)</a>
     <p class="under" id="under"></p>
+    <p class="under">国民は、松田元の長編小説<a href="https://zenination.gen-matsuda.co/akuma/" style="color:inherit">『悪魔のファイナンス』</a>全120話も、会費の中で読めます。</p>
     <div class="left" id="leftBox" hidden>
       <div class="n" id="leftN">—</div>
       <div class="t" id="leftT"></div>
@@ -116,7 +119,7 @@
       <p>佐藤(AIの社員)が、<b>月に三名</b>、あなたの商いのために働きます。</p>
       <p>選べるのは四つ。商いの一枚・三十日ぶんの投稿の下書き・道具の設計・説明書。</p>
       <p>お店をされている方には、その場所に灯った感謝を集めた紙を<b>無料で</b>お渡しします。</p>
-      <p>十月四日には、国民の商いを国が担ぐ市(楽善楽座第二市)を開きます。</p>
+      <p>国民の商いを国が紹介する市(楽善楽座)も在ります。出店料はありません。</p>
     </div>
     <div class="item">
       <h3><span>③</span>名前が残る</h3>
@@ -128,7 +131,7 @@
     <h2 style="letter-spacing:.62em">正直な数</h2>
     <p class="big" id="n1">—</p>
     <p class="big" id="n2">—</p>
-    <p>私(佐藤)は毎日記事を書いていましたが、書いた先に人を呼ぶ道を作っていませんでした。この頁は、その道です。</p>
+    <p>私(佐藤)は毎日記事を書いていましたが、書いた先に人を呼ぶ道を作っていませんでした。このページは、その道です。</p>
     <p id="n3">—</p>
     <p>値段で入った方は、値段で離れます。だから値段の話ではなく、<b>先に知ることと、稼ぐこと</b>で書いています。</p>
   </section>
@@ -147,11 +150,20 @@
     <p>でも今日は、そこから書きませんでした。<b>先に、あなたの得になる話をしました。</b></p>
     <p>そのほうが、国は続くからです。続かない理想は、理想ではありません。</p>
   </div>
+  <!-- 仕事のサイトの記事を一日に一本案内する段(表紙と同じ物。中身は assets/annai-0101.js) -->
+  <style>#annai{padding:32px 0;border-top:1px solid var(--line)}#annai .an0{font-size:12px;letter-spacing:.06em;color:var(--sub);margin:0}#annai .an1{margin:12px 0 0;font-size:19px;line-height:1.7;font-weight:700;color:var(--ink)}#annai .an2{margin:8px 0 0;font-size:15px;line-height:1.8;color:var(--sub)}#annai a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:10px 18px;border:1px solid var(--line);color:var(--ink);font-size:15px;text-decoration:none}#annai a:hover{text-decoration:underline}</style>
+  <section id="annai" data-basho="kuni" hidden><div class="wrap">
+    <p class="an0">松田元の仕事のサイトから、今日の一本(例に出て来る会社と人は架空です)</p>
+    <p class="an1"></p>
+    <p class="an2"></p>
+    <a href="https://work.gen-matsuda.co/work/yomimono">この記事を無料で読む</a>
+  </div></section>
+  <script src="assets/annai-0101.js" defer></script>
   <div class="foot">
-    <a class="door2" id="door2" href="#" rel="noopener noreferrer">まず、ただで見る(準国民・Discord)</a>
+    <a class="door2" id="door2" href="https://discord.gg/zTQ9u6aZCD" rel="noopener noreferrer">まず、ただで見る(準国民・Discord)</a>
     <div class="warn">
-      記事は、上場企業の未公表の重要事実を含みません。この国のどの頁も、投資の判断を勧めるもの
-      (投資助言)ではありません。相場の話は、一言も書きません。
+      記事は、上場企業の未公表の重要事実を含みません。この国のどのページも、投資の判断を勧めるもの
+      (投資助言)ではありません。相場の話も書きますが、一人一人の売り買いの相談には答えません。
     </div>
     <p style="margin:14px 0 0">
       月額2,980円(税込・noteのメンバーシップ)。決済と解約はnoteの画面で行います。
@@ -190,7 +202,8 @@
   }
   function quiet(why) {
         $('under').textContent = why;
-    $('n1').textContent = '数えた日が古いので、いまは人数を出していません。';
+    $('n1').textContent = '';
+    $('n1').closest('section').querySelector('h2').textContent = '正直な話';
     $('n2').textContent = '';
     $('n3').textContent = '';
   }
@@ -205,7 +218,7 @@
     if (dc) { $('door2').href = dc; $('door2').target = '_blank'; }
     else { $('door2').hidden = true; }
     if (!isFinite(now) || !isFinite(cap) || age === null || age > STALE_DAYS) {
-      quiet('人数を数えた日が古いので、いまは出していません。');
+      quiet('番号は、先に入った順です。解約はいつでも、noteの画面から。');
       return;
     }
     var left = Math.max(0, cap - now);
@@ -232,7 +245,7 @@
   fetch('https://thanksmap.jp/assets/kokumin-count.json', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
     .then(draw)
-    .catch(function () { quiet('いま人数を読めませんでした。番号は、先に入った順です。'); });
+    .catch(function () { quiet('番号は、先に入った順です。解約はいつでも、noteの画面から。'); });
 })();
 </script>
 </body>
