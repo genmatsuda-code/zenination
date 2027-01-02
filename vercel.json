@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/zenination/:path*", "destination": "/:path*" }
+    {
+      "source": "/zenination/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/heya-api",
+      "destination": "https://honkowa-gas.vercel.app/api/heya"
+    }
   ]
 }

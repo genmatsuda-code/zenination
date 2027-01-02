@@ -64,7 +64,8 @@ function draw(j){$('naka').hidden=false;$('go').hidden=true;$('mm').hidden=true;
  j.saki.forEach(function(x){var d=el('div','saki');d.appendChild(el('small','',day(x.day)));d.appendChild(el('div','',x.t));K.appendChild(d)})}
 if(!window.ethereum&&!mihon){$('mm').hidden=false;$('mm').href='https://metamask.app.link/dapp/'+location.host+location.pathname}
 if(mihon)$('mihon').hidden=false;
-var OPEN=false; /* サーバーを出した日に true */
+var OPEN=true;
+if(location.host.slice(-10)==='.github.io')location.replace('https://zenination.gen-matsuda.co/honkowa-sbt-heya.html'+location.search);
 if(!OPEN&&!mihon){$('go').hidden=true;$('mm').hidden=true;$('sm').textContent='準備中です。始まったら、本怖の掲示板でお知らせします。'}
 if(window.ethereum&&window.ethereum.on)window.ethereum.on('accountsChanged',function(){location.reload()});
 $('go').onclick=async function(){var b=$('go');b.disabled=true;b.textContent='つないでいます…';
