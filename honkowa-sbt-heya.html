@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>本怖SBTの部屋</title>
+<meta name="description" content="本怖SBTを持つ方だけの部屋です。来月の企画に一票を入れ、松田元に入った情報をnoteより先に読めます。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="本怖SBTの部屋"><meta property="og:image" content="https://zenination.gen-matsuda.co/assets/og/honkowa.png">
+<style>
+:root{--night:#0B0C10;--card:#14161C;--line:#2A2E38;--text:#F1EEE6;--muted:#B5B0A4;--ember:#EBA94F;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--sans:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--night)}body{background:var(--night);color:var(--text);font:16px/1.95 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:88px}
+a{color:var(--ember)}.w{max-width:680px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}.top .w{display:flex;justify-content:space-between;align-items:center;min-height:54px}.top b{font:500 16px var(--serif);letter-spacing:.14em}.top a{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:46px 0 36px;background:linear-gradient(180deg,#15131a 0,#3a2416 62%,#8a4d1d 88%,#d98d3a 100%)}
+h1{font:500 clamp(30px,8.6vw,50px)/1.36 var(--serif);letter-spacing:.02em}h1 span{display:inline-block}
+.lead{margin-top:18px;font-size:16.5px}.who{margin-top:14px;font-size:13.5px;color:#F3E3CC}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:22px;padding:8px 18px;background:var(--text);color:#17120a;text-decoration:none;font-weight:700;font-size:17px;border-radius:3px}
+.sm{font-size:13.5px;color:var(--muted);margin-top:10px}.hero .sm{color:#F3E3CC}
+section{padding:42px 0 0}h2{font:500 25px/1.5 var(--serif);margin-bottom:12px}p+p{margin-top:14px}
+.two{display:grid;gap:12px;margin-top:6px}@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px;border-radius:4px}.box h3{font:500 18px var(--serif);color:var(--ember);margin-bottom:8px}ul{list-style:none}.box li,.perk li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.75}.box li:first-child,.perk li:first-child{border-top:0}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;line-height:1.75}th,td{text-align:left;vertical-align:top;padding:12px 0;border-top:1px solid var(--line)}th{width:38%;font-weight:600;padding-right:14px}
+.belt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.belt div{padding:14px 6px;text-align:center;font:500 17px/1.5 var(--serif);border-radius:3px}.belt small{display:block;font:12.5px var(--sans)}.b1{background:#F1EEE6;color:#17120a}.b2{background:#2F6B4C}.b3{background:#050507;border:1px solid #555b6a}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:600;min-height:48px;line-height:1.7}details p{padding:0 0 18px;color:#DAD5C9}
+.foot{margin-top:46px;padding:22px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#F1EEE6;color:#17120a;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;z-index:9}.bar span{font-size:13px;line-height:1.45}.bar a{background:#17120a;color:#F1EEE6;text-decoration:none;font-weight:700;min-height:48px;padding:0 22px;display:flex;align-items:center;border-radius:3px}
+
+.btn{width:100%;border:0;font-family:inherit;cursor:pointer}.btn[disabled]{opacity:.6}.btn.sub{background:transparent;color:var(--text);border:1px solid var(--text)}
+.msg{min-height:0;margin-top:16px;font-size:15px}.msg.err{color:#FFB3A6}.msg.ok{color:#BFE6C8}[hidden]{display:none!important}
+.ch{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid #454b59;border-radius:4px;padding:16px;margin-top:12px;font:inherit;cursor:pointer;min-height:76px}.ch b{display:block;font:500 19px/1.5 var(--serif)}.ch small{display:block;font-size:14px;line-height:1.7;color:var(--muted);margin-top:4px}
+.ch.on{background:var(--text);color:#17120a}.ch.on small{color:#4a4336}.ch.on::after{content:"あなたの一票";display:inline-block;margin-top:10px;font-weight:700;font-size:13.5px}.ch[disabled]{cursor:default}
+.ch i{display:block;font-style:normal;font-weight:700;margin-top:8px}.saki{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;margin-top:12px;white-space:pre-wrap}
+.mihon{background:#6b2f10;text-align:center;font-size:14px;padding:9px 16px}body{padding-bottom:40px}</style>
+<div class="mihon" id="mihon" hidden>見本です。押しても、票は入りません。</div>
+<div class="top"><div class="w"><b>本怖SBTの部屋</b><a href="honkowa-sbt-claim.html">SBTを受け取る</a></div></div>
+<header class="hero"><div class="w"><h1><span>来月の企画は、</span><span>持つ人が決める。</span></h1>
+<p class="lead">本怖SBTを持つ方だけが入れます。一人一票。締め切りまで、何度でも選び直せます。</p>
+<p class="msg" id="m" role="status"></p>
+<button class="btn" id="go">ウォレットをつないで入る</button>
+<a class="btn sub" id="mm" hidden>MetaMaskのアプリで開く</a>
+<p class="sm" id="sm">つないだ後に、署名を一回だけ求めます。お金は動きません。手数料もかかりません。</p></div></header>
+<main class="w" id="naka" hidden><div id="polls"></div><section><h2>noteより先に届ける情報</h2><div id="saki"></div></section></main>
+<div class="w"><div class="foot"><p>誰がどれを選んだかは、ほかの方には見えません。途中の数も出しません。結果は、締め切りの後にここへ出ます。</p><p><a href="honkowa.html">本怖のくわしいページ</a></p></div></div>
+<script>
+(function(){'use strict';
+var API='/heya-api',$=function(i){return document.getElementById(i)},S=null,mihon=/[?&]mihon=1/.test(location.search);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function say(t,k){var m=$('m');m.textContent=t;m.className='msg '+(k||'');if(t)m.scrollIntoView({block:'center',behavior:'smooth'})}
+function msg(a,t){return ['本怖SBTの部屋に入ります。','お金は動きません。手数料もかかりません。','ウォレット: '+a,'時刻: '+t].join('\n')}
+function hex(s){return '0x'+Array.from(new TextEncoder().encode(s)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function day(s){return new Date(s).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo',month:'long',day:'numeric',weekday:'short'})}
+var SAMPLE={ok:true,belt:'緑帯',n:0,saki:[{day:'2027-01-02',t:'ここに、松田元が書いた短い知らせが入ります。noteの記事より先に届きます。'}],polls:[{"id":"2027-02-kikaku","title":"2月の企画を、一つ選んでください","body":"一番多かった物を、2月にやります。","close":"2027-01-25T23:59:59+09:00","closed":false,"my":null,"choices":[{"id":"a","t":"松田元に何でも聞く会","d":"オンラインで60分。SBTを持つ方だけ"},{"id":"b","t":"「詐欺師を見抜く」連載を先に読む","d":"noteに出す一週間前に、ここで"},{"id":"c","t":"手料理ピクニックの場所と日を決める","d":"候補を出して、みんなで選びます"}]}]};
+async function call(x){if(mihon){if(x&&x.choice)SAMPLE.polls[0].my=x.choice;return SAMPLE}
+ var r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({},S,x||{}))}),j=null;try{j=await r.json()}catch(e){}if(!j)throw new Error('うまく動きませんでした。少しおいて、もう一度押してください。');if(!j.ok){var e=new Error(j.message);e.code=j.code;throw e}return j}
+function draw(j){$('naka').hidden=false;$('go').hidden=true;$('mm').hidden=true;$('sm').hidden=true;var P=$('polls');P.textContent='';
+ if(!j.polls.length){var s=el('section');s.appendChild(el('h2','','来月の企画に一票'));s.appendChild(el('p','','いま開いている投票はありません。始まったら、本怖の掲示板でお知らせします。'));P.appendChild(s)}
+ j.polls.forEach(function(p){var s=el('section');s.appendChild(el('h2','',p.title));s.appendChild(el('p','',p.body+(p.closed?' 締め切りました。':' 締め切りは'+day(p.close)+'の夜12時です。')));var m=el('p','msg');m.setAttribute('role','status');
+  p.choices.forEach(function(c){var b=el('button','ch'+(p.my===c.id?' on':''));b.type='button';b.setAttribute('aria-pressed',p.my===c.id);b.appendChild(el('b','',c.t));b.appendChild(el('small','',c.d));if(p.result)b.appendChild(el('i','',p.result[c.id]+'票'));b.disabled=p.closed;
+   b.onclick=async function(){var all=s.querySelectorAll('.ch');all.forEach(function(x){x.disabled=true});m.className='msg';m.textContent='入れています…';
+    try{var n=await call({poll:p.id,choice:c.id});draw(n);var k=$('polls').querySelector('[data-p="'+p.id+'"]');k.className='msg ok';k.textContent='「'+c.t+'」に一票を入れました。締め切りまでは選び直せます。';k.scrollIntoView({block:'center',behavior:'smooth'})}
+    catch(e){all.forEach(function(x){x.disabled=false});m.className='msg err';m.textContent=e.message}};s.appendChild(b)});
+  m.dataset.p=p.id;s.insertBefore(m,s.children[2]);P.appendChild(s)});
+ var K=$('saki');K.textContent='';if(!j.saki.length)K.appendChild(el('p','','最初の知らせを準備しています。届いたら、ここに出ます。'));
+ j.saki.forEach(function(x){var d=el('div','saki');d.appendChild(el('small','',day(x.day)));d.appendChild(el('div','',x.t));K.appendChild(d)})}
+if(!window.ethereum&&!mihon){$('mm').hidden=false;$('mm').href='https://metamask.app.link/dapp/'+location.host+location.pathname}
+if(mihon)$('mihon').hidden=false;
+var OPEN=false; /* サーバーを出した日に true */
+if(!OPEN&&!mihon){$('go').hidden=true;$('mm').hidden=true;$('sm').textContent='準備中です。始まったら、本怖の掲示板でお知らせします。'}
+if(window.ethereum&&window.ethereum.on)window.ethereum.on('accountsChanged',function(){location.reload()});
+$('go').onclick=async function(){var b=$('go');b.disabled=true;b.textContent='つないでいます…';
+ try{if(!mihon){if(!window.ethereum)throw new Error('この画面にはウォレットが入っていません。下の「MetaMaskのアプリで開く」を押してください。');
+   var a=(await window.ethereum.request({method:'eth_requestAccounts'}))[0];if(!a)throw new Error('ウォレットの画面で「接続」を許してください。');
+   /* 大文字小文字の並びはサーバーと同じ物にそろえる */ var t=new Date().toISOString();a=await sum(a);b.textContent='ウォレットで署名してください…';
+   var g=await window.ethereum.request({method:'personal_sign',params:[hex(msg(a,t)),a]});S={address:a,at:t,sig:g};b.textContent='本怖SBTを確かめています…'}
+  var j=await call();say(mihon?'見本を開きました。':'入りました。あなたの帯は'+j.belt+'です。','ok');draw(j)}
+ catch(e){say(e&&(e.code===4001)?'取り消しました。もう一度押せば入れます。':String(e&&e.message||e).slice(0,160),'err')}
+ finally{b.disabled=false;b.textContent='ウォレットをつないで入る'}};
+async function sum(a){var s=document.createElement('script');if(!window.ethers){s.src='https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js';await new Promise(function(ok,no){s.onload=ok;s.onerror=function(){no(new Error('読み込めませんでした。通信を確かめて、もう一度押してください。'))};document.head.appendChild(s)})}return window.ethers.getAddress(a)}
+})();
+</script>
+</html>
